@@ -86,7 +86,7 @@
 
   function start() {
     if (!ENABLED) return Promise.reject(new Error("proxy is switched off (PROXY_ENABLED: false)"));
-    if (!WISP) return Promise.reject(new Error("set PROXY_WISP in js/config.js to your relay, e.g. wss://YOUR-SERVER/wisp/ (this host can't run /wisp/)"));
+    if (!WISP) return Promise.reject(new Error("set PROXY_WISP in js/config.js to your relay, e.g. wss://api.daylit.net/wisp/ (this host can't run /wisp/)"));
     if (!("serviceWorker" in navigator)) return Promise.reject(new Error("this browser has no service workers here (private window, file://, or plain http on a non-localhost address)"));
     var sw = navigator.serviceWorker;
     return sw.getRegistrations().then(function (regs) {
