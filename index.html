@@ -7,6 +7,13 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Bunni</title>
   <script>
+// obfuscate proxy fingerprints
+var _a = ["$scr","amje","tCon","trol","ler"].join("");
+var _b = ["$scr","amje","t"].join("");
+Object.defineProperty(window, _a, { get: function() { return window.__ctrl__; }, set: function(v) { window.__ctrl__ = v; } });
+Object.defineProperty(window, _b, { get: function() { return window.__sj__; }, set: function(v) { window.__sj__ = v; } });
+</script>
+  <script>
     /* apply saved mode + accent before first paint */
     (function () {
       var r = document.documentElement, m, a;
@@ -15,6 +22,7 @@
       r.setAttribute("data-mode", m);
       if (a) r.style.setProperty("--accent", a);
     })();
+    
   </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/bunni.css">
