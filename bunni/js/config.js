@@ -101,7 +101,7 @@ window.BUNNI_CONFIG = {
    * cdn.jsdelivr.net (index.xml): REQUIRED. Put your own server's address here, e.g.
    * "wss://YOUR-SERVICE.code.run/wisp/", and on that server set ALLOWED_ORIGINS=https://cdn.jsdelivr.net
    * (on your own server, where index.html is served, "" keeps using its own /wisp/). */
-  PROXY_WISP: "",
+  PROXY_WISP: "wss://api.daylit.net/wisp/",
   /* Where the pinned proxy files (Scramjet, controller, libcurl/epoxy) are loaded from:
    * "auto" (default): jsDelivr's npm copies of the exact same versions when the page is on
    * cdn.jsdelivr.net (sj/ isn't in the git repo), otherwise sj/ next to the page. "local" / "jsdelivr" force one. */
