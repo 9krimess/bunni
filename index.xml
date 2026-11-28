@@ -1,11 +1,8 @@
-<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- YouTube's player needs to know which site it is on (otherwise: "Error 153"). Keep this even if your host strips referrers. -->
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>Bunni</title>
-  <script>
-    /* apply saved mode + accent before first paint */
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE article PUBLIC "-//OASIS//DTD DocBook XML V4.1.2//EN" "http://www.oasis-open.org/docbook/xml/4.1.2/docbookx.dtd">
+<article lang="">
+  <sect1 id="desktop">
+    <para><note><remark>YouTube's player needs to know which site it is on (otherwise: "Error 153"). Keep this even if your host strips referrers.</remark></note>    /* apply saved mode + accent before first paint */
     (function () {
       var r = document.documentElement, m, a;
       try { m = localStorage.getItem("bunni-mode"); a = localStorage.getItem("bunni-accent"); } catch (e) {}
@@ -13,531 +10,407 @@
       r.setAttribute("data-mode", m);
       if (a) r.style.setProperty("--accent", a);
     })();
-  </script>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/bunni.css" />
-  <link rel="stylesheet" href="css/bunni-v3.css" />
-  <link rel="stylesheet" href="css/chat.css" />
-  <link rel="stylesheet" href="css/bunni-v4.css" />
-  <link rel="stylesheet" href="css/bunni-v5.css" />
-  <link rel="stylesheet" href="css/bunni-v12.css" />
-  <link rel="stylesheet" href="css/bunni-lite.css" />
-  <script src="js/config.js"></script>
-    <script src="js/prefs.js"></script>
-  <!-- Built-in proxy (served from this site: sw.js, sj/, /wisp/). Must load before the apps. -->
-  <script src="js/proxy.js"></script>
-  <script src="js/wallpaper.js"></script>
-  <script src="js/i18n.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/vendor/supabase.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/profile.js"></script>
-</head>
-<body data-app="home">
-
-  <!-- ================= HOME ================= -->
-  <div id="desktop" class="desktop">
-    <div class="bg-shapes" id="bg-shapes" aria-hidden="true"><div class="bg-shape" data-depth="30"><i></i></div><div class="bg-shape" data-depth="-24"><i></i></div><div class="bg-shape" data-depth="50"><i></i></div><div class="bg-shape" data-depth="-40"><i></i></div></div>
-
-    <header class="topbar">
-      <div class="topbar-left">
-        <span class="mini-logo" aria-hidden="true"><span class="lb-p">(</span><span class="lb-3">3</span></span>
-        <span class="topbar-name">unni</span>
-      </div>
-      <div class="topbar-right">
-        <button type="button" class="chip chat-chip" id="chat-open" aria-label="Chat">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="chat">Chat</span>
-        </button>
-        <button type="button" class="chip" id="account-chip"></button>
-        <button type="button" class="icon-btn" id="settings-open" aria-label="Settings">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
-        </button>
-      </div>
-    </header>
-
-    <main class="home">
-      <div class="glance" id="glance">
-        <p class="glance-hi" id="glance-hi"></p>
-        <div class="glance-clock" id="glance-clock" aria-live="off"></div>
-        <div class="glance-row"><span class="glance-date" id="glance-date"></span><button type="button" class="glance-wx" id="glance-wx" aria-label="Weather"></button></div>
-      </div>
-      <div class="logo-wrap" id="logo-wrap"><h1 class="logo-b" aria-label="Bunni"><span class="lb-p">(</span><span class="lb-5">3</span></h1></div>
-      <form class="home-search" id="home-search" role="search" autocomplete="off" hidden="">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-        <input id="home-q" type="search" data-i18n-ph="search_ph" placeholder="Search the web or type a URL" aria-label="Search" />
-        <kbd>/</kbd>
-      </form>
-      <div class="shortcuts" id="shortcuts"></div>
-    </main>
-  </div>
-
-  <!-- ================= APPS ================= -->
-  <section class="app" data-app="entertainment" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <div class="ent-menus">
-        <div class="dd" id="ent-cat-dd">
-          <button type="button" class="dd-trigger" aria-haspopup="true" aria-expanded="false"><span class="dd-label"></span><span class="dd-caret">▾</span></button>
-          <div class="dd-menu" role="menu" hidden=""></div>
-        </div>
-        <div class="dd" id="ent-src-dd">
-          <button type="button" class="dd-trigger" aria-haspopup="true" aria-expanded="false"><span class="dd-label" data-i18n="sources">Sources</span><span class="dd-caret">▾</span></button>
-          <div class="dd-menu" role="menu" hidden=""></div>
-        </div>
-      </div>
-      <div class="app-tools">
-        <span class="ent-now" id="ent-now"></span>
-        
-      </div>
-    </header>
-    <div class="app-body">
-      <iframe id="ent-frame" class="app-frame" title="Entertainment" src="about:blank" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="origin"></iframe>
-    </div>
-  </section>
-
-  <section class="app" data-app="browser" hidden="">
-    <header class="app-bar br-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <div class="br-tabs" id="br-tabs"></div>
-      <button type="button" class="br-newtab" id="br-newtab" aria-label="New tab">+</button>
-    </header>
-    <div class="br-nav">
-      <button type="button" class="icon-btn sm" id="br-back" aria-label="Back">←</button>
-      <button type="button" class="icon-btn sm" id="br-fwd" aria-label="Forward">→</button>
-      <button type="button" class="icon-btn sm" id="br-reload" aria-label="Reload">↻</button>
-      <form class="br-omni" id="br-form" autocomplete="off">
-        <span class="br-omni-ico">⌕</span>
-        <input id="br-addr" type="text" spellcheck="false" data-i18n-ph="search_ph" placeholder="Search with DuckDuckGo or type a URL" />
-      </form>
-      
-    </div>
-    <div class="app-body" id="br-panes"></div>
-  </section>
-
-  <section class="app" data-app="games" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title" data-i18n="games">Games</h2>
-      <div class="app-tools"><span class="pill-note" data-i18n="builtin_games">Bunni games</span></div>
-    </header>
-    <div class="app-body scroll">
-      <div id="games" class="games-wrap">
-        <aside class="games-side">
-          <p class="side-label">Library</p>
-          <div id="game-list" class="game-list"></div>
-          <div class="game-name-box">
-            <label for="game-name">Name on the board</label>
-            <div class="row">
-              <input id="game-name" type="text" maxlength="16" placeholder="your name" autocomplete="off" />
-              <button id="game-name-save" class="pill-btn" type="button" data-i18n="save">Save</button>
-            </div>
-          </div>
-        </aside>
-        <div class="games-main">
-          <div class="game-head">
-            <span id="game-title" class="game-title">Snake</span>
-            <span class="game-stat">Score <b id="game-score">0</b></span>
-            <span class="game-stat">Best <b id="game-best">0</b></span>
-            <button id="game-restart" class="pill-btn" type="button">Restart</button>
-          </div>
-          <div class="game-stage">
-            <canvas id="game-canvas" width="480" height="360" aria-label="Game"></canvas>
-            <div id="game-over" class="game-over" hidden="">
-              <p id="game-over-text">Game over</p>
-              <button id="game-again" class="btn" type="button">Play again</button>
-            </div>
-          </div>
-          <p id="game-hint" class="hint">Arrow keys or WASD. On a phone, swipe.</p>
-          <div id="game-options" class="game-options"></div>
-        </div>
-        <aside class="games-board">
-          <h3 data-i18n="leaderboard">Leaderboard</h3>
-          <ol id="game-leaderboard" class="game-board"></ol>
-          <p id="game-board-note" class="hint"></p>
-        </aside>
-      </div>
-      <div class="games-lumin-outer">
-        <div class="games-lumin-card">
-          <div class="games-lumin-head">
-            <h3 class="games-lumin-title">Web games</h3>
-            <p class="hint" id="games-lumin-note">Loads when you open Games.</p>
-          </div>
-          <div id="games-lumin" class="games-lumin"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="app" data-app="music" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title" data-i18n="music">Music</h2>
-      <form class="music-search" id="music-search" role="search" autocomplete="off">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-        <input id="music-q" type="search" placeholder="Search songs, artists or paste a YouTube link" aria-label="Search music" />
-        <button class="btn" type="submit">Search</button>
-      </form>
-    </header>
-    <div class="app-body scroll">
-      <div class="music-wrap">
-        <div class="music-main">
-          <p class="hint music-msg" id="music-msg" role="status"></p>
-          <div class="music-view md" id="music-discover">
-            <div class="md-head">
-              <h3 class="md-title">Discover</h3>
-              <p class="hint">Pick a mix to start, or search for anything up top.</p>
-            </div>
-            <div class="md-mixes" id="md-mixes" role="tablist" aria-label="Mixes"></div>
-            <div class="md-list-head">
-              <h3 id="md-list-title">For you</h3>
-              <div class="md-actions">
-                <button type="button" class="btn" id="md-play"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15L20 12z"/></svg>Play all</button>
-                <button type="button" class="pill-btn" id="md-shuffle"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button>
-                <button type="button" class="pill-btn" id="md-more">More like this</button>
-              </div>
-            </div>
-            <ul class="music-results" id="md-list" aria-label="Songs"></ul>
-          </div>
-          <div class="music-view mf" id="music-found" hidden="">
-            <div class="mf-head">
-              <button type="button" class="chip-pick" id="mf-back"><span class="chip-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>Discover</button>
-              <div class="seg music-filters" id="music-filters" role="tablist" aria-label="What to search">
-                <button type="button" class="seg-btn on" data-filter="songs" role="tab" aria-selected="true">Songs</button>
-                <button type="button" class="seg-btn" data-filter="videos" role="tab" aria-selected="false">Videos</button>
-              </div>
-            </div>
-            <ul class="music-results" id="music-results" aria-label="Search results"></ul>
-          </div>
-        </div>
-        <aside class="music-side">
-          <div class="music-player" id="music-player">
-            <div class="music-frame-box" id="music-frame-box"><div id="music-yt"></div><div class="music-art" id="music-art" hidden=""><img alt="" id="music-art-img" /><span class="music-art-tag" id="music-art-tag">Audio</span></div><div class="music-frame-idle" id="music-idle"><span class="mfi-shape" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span><small>Nothing playing yet</small></div></div>
-            <div class="mp-now">
-              <b id="mp-title">Nothing playing</b>
-              <small id="mp-artist">Pick a song or a mix</small>
-            </div>
-            <div class="mp-bar"><span id="mp-cur">0:00</span><input type="range" id="mp-seek" min="0" max="100" value="0" step="1" aria-label="Seek" /><span id="mp-dur">0:00</span></div>
-            <div class="mp-ctrls">
-              <button type="button" class="icon-btn" id="mp-prev" aria-label="Previous"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
-              <button type="button" class="icon-btn mp-play" id="mp-play" aria-label="Play"><svg xmlns="http://www.w3.org/2000/svg" class="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15L20 12z"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.5h4.5v15H6zM13.5 4.5H18v15h-4.5z"/></svg></button>
-              <button type="button" class="icon-btn" id="mp-next" aria-label="Next"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
-              <label class="mp-vol"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg><input type="range" id="mp-vol" min="0" max="100" value="80" aria-label="Volume" /></label>
-            </div>
-          </div>
-          <div class="music-queue">
-            <div class="mq-head"><h3>Up next</h3><button type="button" class="pill-btn sm" id="mq-clear">Clear</button></div>
-            <ul id="music-queue"></ul>
-            <h3>Recently played</h3>
-            <ul id="music-recent"></ul>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="app" data-app="about" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title" data-i18n="about">About</h2>
-    </header>
-    <div class="app-body scroll">
-      <article class="about">
-        <div class="about-hero">
-          <h1 class="logo-b small"><span class="lb-p">(</span><span class="lb-3">3</span></h1>
-          <h2>About Bunni</h2>
-          <p>One page with a few apps in it: Entertainment, a tabbed Browser, Games with a shared leaderboard, Music, Chat, viCe and AI.</p>
-        </div>
-        <div class="about-cards">
-          <p>Sign up with a @username and your scores and chat follow you to every device. Or stay a guest; scores still save on this device.</p>
-          <p>Settings (the gear at the top right, or Alt S) has twelve sections: appearance, home screen, taskbar, location &amp; weather, motion, browser, language, accessibility and more.</p>
-          <p>Chat is built in: the button at the top of the home screen, or the chat icon on the taskbar. Your picture, bio and banner live in Settings → Account.</p>
-        </div>
-        <a class="invite-card" id="about-discord" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-          <span><b data-i18n="ob_discord">Join the Bunni Discord</b><small data-i18n="ob_discord_sub">News, requests and the community.</small></span>
-          <span class="ob-discord-go">↗</span>
-        </a>
-      </article>
-    </div>
-  </section>
-
-  <section class="app" data-app="vice" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title">viCe</h2>
-      <nav class="vice-tabs" id="vice-tabs" aria-label="viCe sections">
-        <button type="button" class="chip-pick" data-to="how">How it works</button>
-        <button type="button" class="chip-pick" data-to="companies">Companies</button>
-        <button type="button" class="chip-pick" data-to="controversies">Controversies</button>
-        <button type="button" class="chip-pick" data-to="updates">Updates</button>
-        <button type="button" class="chip-pick" data-to="rights">Your rights</button>
-        <button type="button" class="chip-pick" data-to="sources">Sources</button>
-      </nav>
-    </header>
-    <div class="app-body scroll" id="vice-scroll">
-      <div class="vice">
-        <div class="vice-hero">
-          <div class="vice-hero-shape" aria-hidden="true"></div>
-          <p class="vice-kicker">School web filters, explained</p>
-          <h1 class="vice-title" aria-label="viCe"><span style="--i:0">v</span><span style="--i:1">i</span><span class="vt-c" style="--i:2">C</span><span style="--i:3">e</span></h1>
-          <p class="vice-hero-sub">Lightspeed, GoGuardian, Securly, Gaggle and Linewize: how they work, what they can see, the controversies and what changed lately.</p>
-        </div>
-        <div id="vice-body" class="vice-body"><p class="hint">Loading…</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="app" data-app="ai" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title" data-i18n="ai">AI</h2>
-      <div class="seg ai-pick" id="ai-pick" role="tablist" aria-label="Which AI">
-        <button type="button" class="seg-btn" data-ai="bunni" role="tab">Bunni AI</button>
-        <button type="button" class="seg-btn" data-ai="akash" role="tab">Akash</button>
-        <button type="button" class="seg-btn" data-ai="carpathian" role="tab">Carpathian</button>
-        <button type="button" class="seg-btn" data-ai="duck" role="tab">Duck.ai</button>
-      </div>
-      <div class="app-tools"><button type="button" class="pill-btn" id="ai-new"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</button></div>
-    </header>
-    <div class="app-body ai-body" id="ai-app">
-      <div class="ai-chat" id="ai-chat">
-        <div class="ai-log" id="ai-log" aria-live="polite"></div>
-        <form class="ai-compose" id="ai-form" autocomplete="off">
-          <textarea id="ai-input" rows="1" maxlength="4000" placeholder="Ask Bunni AI anything" aria-label="Message Bunni AI"></textarea>
-          <button type="submit" class="ai-send" id="ai-send" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" class="i-send" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg><svg xmlns="http://www.w3.org/2000/svg" class="i-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg></button>
-        </form>
-        <p class="ai-foot" id="ai-status">Bunni AI can get things wrong, so check important stuff. Don't share private info.</p>
-      </div>
-      <div class="ai-ext" id="ai-ext" hidden=""></div>
-    </div>
-  </section>
-
-  <section class="app chat-app" data-app="chat" hidden="">
-    <header class="app-bar">
-      <button type="button" class="app-home" data-go-home="" aria-label="Home"><span class="mini-logo"><span class="lb-p">(</span><span class="lb-3">3</span></span></button>
-      <h2 class="app-title" data-i18n="chat">Chat</h2>
-      <div class="app-tools">
-        <div class="notif-bar">
-          <button id="notif-toggle" class="notif-btn" type="button" aria-label="Notifications">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
-            <span id="notif-count" class="notif-count">0</span>
-          </button>
-          <div id="notif-list" class="notif-list" hidden=""></div>
-        </div>
-        <button type="button" class="pill-btn" id="chat-profile-open">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.4-3.6 4.4-5.5 8-5.5s6.6 1.9 8 5.5"/></svg><span>Profile</span>
-        </button>
-      </div>
-    </header>
-    <div class="app-body chat-body" id="dm">
-      <div id="auth-panel" class="auth-card chat-auth">
-        <div class="chat-auth-art" aria-hidden="true"><span class="ca-s1"></span><span class="ca-s2"></span><span class="ca-s3"></span><span class="ca-ico"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></span></div>
-        <h3 class="chat-auth-title">Sign in to chat</h3>
-        <p class="chat-auth-sub">Servers, channels and direct messages, with the same Bunni account you use everywhere else.</p>
-        <div class="auth-tabs seg" role="tablist">
-          <button id="tab-login" type="button" class="seg-btn mini-btn primary on" role="tab" aria-selected="true">Log in</button>
-          <button id="tab-signup" type="button" class="seg-btn mini-btn" role="tab" aria-selected="false">Create account</button>
-        </div>
-        <form id="auth-form" class="auth-grid">
-          <label class="field" id="field-username-wrap"><span>@username</span>
-            <input id="auth-username" type="text" pattern="[a-zA-Z0-9_]{3,20}" placeholder="almond" autocomplete="username" /></label>
-          <label class="field" id="field-display-wrap" hidden=""><span>Display name</span>
-            <input id="auth-display" type="text" maxlength="40" placeholder="Almond" autocomplete="nickname" /></label>
-          <label class="field" id="field-email-wrap"><span>Email (optional)</span>
-            <input id="auth-email" type="email" placeholder="optional@example.com" autocomplete="email" /></label>
-          <label class="field"><span>Password</span>
-            <input id="auth-password" type="password" required="" minlength="6" placeholder="••••••••" autocomplete="current-password" /></label>
-          <button id="auth-submit" type="submit" class="btn">Log in</button>
-        </form>
-        <div id="auth-status" class="auth-status" role="status"></div>
-      </div>
-
-      <div id="dc-app" class="dc-app" hidden="">
-        <nav class="dc-rail" aria-label="Servers">
-          <div id="dc-server-list" class="dc-rail-list"></div>
-          <button id="dc-add-server" class="dc-rail-btn dc-rail-add" type="button" title="Add a server" aria-label="Add a server"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-        </nav>
-        <aside class="dc-side">
-          <div class="dc-side-head">
-            <button id="dc-side-toggle" class="dc-icon-btn dc-side-toggle" type="button" aria-label="Show channels"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-            <button id="dc-server-name" class="dc-server-name" type="button" title="Server options">Direct messages</button>
-            <button id="dc-server-menu" class="dc-icon-btn" type="button" aria-label="Server options"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button>
-          </div>
-          <div class="dc-side-scroll">
-            <p class="dc-cat"><span id="dc-cat-channels">Direct messages</span></p>
-            <div id="dc-channel-list" class="dc-channels"></div>
-            <button id="dc-add-channel" class="dc-add-row" type="button" hidden="">+ Add channel</button>
-            <p class="dc-cat">People</p>
-            <input id="user-search" class="dc-search" type="search" placeholder="Find someone" aria-label="Search people" />
-            <ul id="dm-user-list" class="dc-people"></ul>
-            <p class="dc-cat">Blocked · <span id="blocked-count">0</span></p>
-            <div id="blocked-list" class="dc-blocked-list"></div>
-          </div>
-          <div class="dc-me">
-            <button id="me-avatar-btn" class="dc-avatar-btn" type="button" aria-label="Change your profile picture">+</button>
-            <span class="dc-me-names"><b id="me-display">Display Name</b><i id="me-username">@username</i></span>
-            <button id="dc-profile-btn" class="dc-icon-btn" type="button" aria-label="Edit your profile" title="Edit your profile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg></button>
-            <button id="logout-btn" class="dc-icon-btn" type="button" aria-label="Log out" title="Log out"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l-4-4 4-4M6 12h10"/></svg></button>
-          </div>
-          <input id="avatar-file" type="file" accept="image/*" hidden="" />
-        </aside>
-        <div class="dc-main">
-          <header class="dc-head">
-            <button id="dc-side-open" class="dc-icon-btn dc-side-open" type="button" aria-label="Channels and people" onclick="document.getElementById('dc-app').classList.toggle('side-open')"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-            <span id="dc-channel-icon" class="dc-head-icon">#</span>
-            <h3 id="peer-display">general</h3>
-            <span id="peer-handle" class="dc-head-sub">Everyone in this channel</span>
-            <div class="dc-head-actions">
-              <button id="toggle-block-btn" type="button" class="dc-btn dc-btn-danger" hidden="">Block</button>
-              <button id="dm-call" type="button" class="dc-icon-btn" title="Voice call" hidden=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></button>
-              <button id="dm-vcall" type="button" class="dc-icon-btn" title="Video call" hidden=""><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5z"/></svg></button>
-            </div>
-          </header>
-          <div id="dm-messages" class="dc-messages" role="log" aria-live="polite"></div>
-          <div id="dc-call-invite" class="dc-call-invite" hidden="">
-            <span id="dc-call-invite-text">Someone is calling you</span>
-            <button id="dc-call-accept" type="button" class="dc-btn dc-btn-primary">Accept</button>
-            <button id="dc-call-decline" type="button" class="dc-btn dc-btn-danger">Decline</button>
-          </div>
-          <form id="dm-form" class="dc-form">
-            <button id="dm-emoji" type="button" class="dc-icon-btn" aria-label="Emoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/></svg></button>
-            <button id="dm-image" type="button" class="dc-icon-btn" aria-label="Send a picture"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg></button>
-            <button id="dm-file" type="button" class="dc-icon-btn" aria-label="Send a file"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 11.5l-8.2 8.2a5 5 0 0 1-7-7L13 4.5a3.4 3.4 0 0 1 4.8 4.8l-8 8a1.7 1.7 0 0 1-2.4-2.4l7.4-7.4"/></svg></button>
-            <button id="dm-poll" type="button" class="dc-icon-btn" aria-label="Create a poll" title="Create a poll"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg></button>
-            <textarea id="dm-input" rows="1" placeholder="Message" aria-label="Message"></textarea>
-            <button id="dm-send" type="submit" class="dc-btn dc-btn-primary dc-send" aria-label="Send"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z"/></svg><span>Send</span></button>
-          </form>
-          <div id="dm-emoji-pop" class="dc-emoji-pop" hidden=""></div>
-          <input id="dm-img-file" type="file" accept="image/*" hidden="" />
-          <input id="dm-file-input" type="file" hidden="" />
-          <button id="dm-jump" class="dc-jump" type="button" hidden="">New messages ↓</button>
-        </div>
-      </div>
-
-      <div id="call-box" class="call-box" hidden="">
-        <video id="call-video" autoplay="" playsinline=""></video>
-        <div class="call-bar">
-          <span id="call-status">Connecting…</span>
-          <button id="call-hang" type="button" class="btn danger">End</button>
-        </div>
-      </div>
-      <p class="chat-loading" id="chat-loading"><span class="m3-loader"></span>Loading chat…</p>
-    </div>
-  </section>
-  <div id="notif-toasts" class="notif-toasts" aria-live="polite"></div>
-  <div id="ctx-menu" class="ctx-menu" hidden=""></div>
-
-  <!-- ================= SETTINGS (built by js/settings.js) ================= -->
-  <div class="drawer-scrim" id="settings-scrim" hidden=""></div>
-  <aside class="settings" id="settings" aria-label="Settings" hidden="">
-    <header class="set-head">
-      <h2 data-i18n="settings">Settings</h2>
-      <label class="set-search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="set-search" type="search" placeholder="Search settings" aria-label="Search settings" /></label>
-      <button type="button" class="icon-btn" id="settings-close" aria-label="Close">✕</button>
-    </header>
-    <div class="set-body">
-      <nav class="set-nav" id="set-nav" aria-label="Settings sections"></nav>
-      <div class="set-pane" id="set-pane"></div>
-    </div>
-  </aside>
-
-  <!-- ================= ADD SHORTCUT ================= -->
-  <div class="modal-scrim" id="sc-modal" hidden="">
-    <form class="modal" id="sc-form" autocomplete="off">
-      <h2 data-i18n="add_shortcut">Add a shortcut</h2>
-      <p class="drawer-label" data-i18n="bunni_apps">Bunni apps</p>
-      <div class="sc-app-pick" id="sc-app-pick"></div>
-      <p class="drawer-label" data-i18n="website">Website</p>
-      <label class="field"><span data-i18n="name">Name</span><input id="sc-name" type="text" maxlength="24" placeholder="Wikipedia" /></label>
-      <label class="field"><span data-i18n="url">Address</span><input id="sc-url" type="text" placeholder="wikipedia.org" /></label>
-      <p class="form-msg" id="sc-msg"></p>
-      <div class="modal-actions">
-        <button type="button" class="pill-btn" id="sc-cancel" data-i18n="cancel">Cancel</button>
-        <button type="submit" class="btn" data-i18n="add">Add</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- ================= ONBOARDING ================= -->
-  <div class="ob" id="onboarding" role="dialog" aria-modal="true" aria-label="Set up Bunni" hidden="">
-    <div class="ob-card">
-      <div class="ob-progress" id="ob-dots"><span class="ob-wave"></span><span class="ob-track"></span><span class="ob-step-n" id="ob-step-n"></span></div>
-
-      <div class="ob-step" data-step="0">
-        <div class="ob-hello">
-          <div class="ob-logo-wrap"><span class="m3-loader"></span><h1 class="logo-b ob-logo"><span class="lb-p">(</span><span class="lb-3">3</span></h1></div>
-          <h2 class="ob-title" data-i18n="ob_hello">Let's set you up.</h2>
-          <p class="ob-sub" data-i18n="ob_hello_sub">A few quick choices and you're in.</p>
-          <div class="ob-loadbar"><span></span></div>
-        </div>
-      </div>
-
-      <div class="ob-step" data-step="1" hidden="">
-        <h2 class="ob-title" data-i18n="ob_theme">Pick a theme</h2>
-        <p class="ob-sub" data-i18n="ob_theme_sub">Change it any time in Settings.</p>
-        <div id="ob-theme"></div>
-      </div>
-
-      <div class="ob-step" data-step="2" hidden="">
-        <h2 class="ob-title" data-i18n="ob_account">Set up an account</h2>
-        <p class="ob-sub" data-i18n="ob_account_sub">Accounts keep your scores and chat on every device.</p>
-        <div class="ob-acct-opts" id="ob-acct-opts">
-          <button type="button" class="opt" data-acct="login"><span class="opt-ico">→</span><span data-i18n="login">Log in</span></button>
-          <button type="button" class="opt" data-acct="signup"><span class="opt-ico">＋</span><span data-i18n="signup">Sign up</span></button>
-          <button type="button" class="opt" data-acct="guest"><span class="opt-ico">☺</span><span data-i18n="guest">Continue as guest</span></button>
-          <button type="button" class="opt" data-acct="later"><span class="opt-ico">⏱</span><span data-i18n="later">Do it later</span></button>
-        </div>
-        <form class="ob-auth" id="ob-auth" hidden="" autocomplete="on">
-          <label class="field"><span data-i18n="username">@username</span><input id="ob-user" type="text" autocomplete="username" placeholder="almond" /></label>
-          <label class="field" id="ob-display-wrap"><span data-i18n="display_name">Display name</span><input id="ob-display" type="text" maxlength="40" autocomplete="nickname" placeholder="Almond" /></label>
-          <label class="field"><span data-i18n="email_opt">Email (optional)</span><input id="ob-email" type="email" autocomplete="email" placeholder="optional@example.com" /></label>
-          <label class="field"><span data-i18n="password">Password</span><input id="ob-pass" type="password" autocomplete="current-password" minlength="6" placeholder="••••••••" /></label>
-          <div class="ob-auth-row">
-            <button type="submit" class="btn" id="ob-auth-submit"></button>
-            <span class="form-msg" id="ob-auth-msg" role="status"></span>
-          </div>
-        </form>
-      </div>
-
-      <div class="ob-step" data-step="3" hidden="">
-        <h2 class="ob-title" data-i18n="ob_lang">Pick a language</h2>
-        <p class="ob-sub" data-i18n="ob_lang_sub">English is the default.</p>
-        <div class="ob-langs" id="ob-langs"></div>
-        <a class="ob-discord" id="ob-discord" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-          <span><b data-i18n="ob_discord">Join the Bunni Discord</b><small data-i18n="ob_discord_sub">News, requests and the community.</small></span>
-          <span class="ob-discord-go">↗</span>
-        </a>
-      </div>
-
-      <footer class="ob-foot">
-        <button type="button" class="pill-btn ghost" id="ob-back" data-i18n="back">Back</button>
-        <span class="ob-foot-gap"></span>
-        <button type="button" class="pill-btn ghost" id="ob-skip" data-i18n="skip">Skip</button>
-        <button type="button" class="btn" id="ob-next" data-i18n="next">Next</button>
-      </footer>
-    </div>
-  </div>
-
-  <script src="js/perf.js"></script>
-  <script src="js/motion.js"></script>
-  <script src="js/weather.js"></script>
-  <script src="js/shell.js"></script>
-  <script src="js/home.js"></script>
-  <script src="js/apps/browser.js"></script>
-  <script src="js/taskbar.js"></script>
-  <script src="js/notify.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/admin.js"></script>
-  <script src="js/intro.js"></script>
-  <script src="js/onboarding.js"></script>
-  <script src="js/apps/entertainment.js"></script>
-  <script src="js/apps/music-picks.js"></script>
-  <script src="js/apps/music.js"></script>
-  <script src="js/apps/vice.js"></script>
-  <script src="js/apps/ai.js"></script>
-  <script src="js/seasonal.js"></script>
-  <script src="js/vendor/bunni-games.js"></script>
-  <script src="js/apps/games-lumin.js"></script>
-
-</body></html>
+  <note><remark>Built-in proxy (served from this site: sw.js, sj/, /wisp/). Must load before the apps.</remark></note><note><remark>================= HOME =================</remark></note></para>
+    <sect2 id="bg-shapes">
+      <para/>
+    </sect2>
+    <para>(3 unni </para>
+    <para>Chat </para>
+    <sect2 id="glance">
+      <para>
+        <anchor id="glance-hi"/>
+      </para>
+      <sect3 id="glance-clock">
+        <para>
+          <anchor id="glance-date"/>
+        </para>
+      </sect3>
+    </sect2>
+    <sect2 id="logo-wrap">
+      <para>(3</para>
+    </sect2>
+    <para><anchor id="home-q"/> / </para>
+    <sect2 id="shortcuts">
+      <para/>
+    </sect2>
+  </sect1>
+  <para><note><remark>================= APPS =================</remark></note>(3 </para>
+  <sect1 id="ent-cat-dd">
+    <para>▾ </para>
+  </sect1>
+  <sect1 id="ent-src-dd">
+    <para>Sources▾ </para>
+  </sect1>
+  <para><anchor id="ent-now"/> </para>
+  <para>(3 </para>
+  <sect1 id="br-tabs">
+    <para/>
+  </sect1>
+  <para>+ </para>
+  <para>← → ↻ </para>
+  <para>⌕ <anchor id="br-addr"/> </para>
+  <sect1 id="br-panes">
+    <para/>
+  </sect1>
+  <para>(3 </para>
+  <sect1>
+    <title>Games</title>
+    <para>Bunni games</para>
+    <sect1 id="games">
+      <para>Library</para>
+      <sect2 id="game-list">
+        <para/>
+      </sect2>
+      <para>Name on the board </para>
+      <para>Save </para>
+      <para><anchor id="game-title"/>Snake Score <anchor id="game-score"/>0 Best <anchor id="game-best"/>0 Restart </para>
+      <sect2 id="game-over">
+        <para><anchor id="game-over-text"/>Game over</para>
+        <para>Play again </para>
+      </sect2>
+      <para><anchor id="game-hint"/>Arrow keys or WASD. On a phone, swipe.</para>
+      <sect2 id="game-options">
+        <para/>
+      </sect2>
+      <title>Leaderboard<anchor id="game-board-note"/><anchor id="game-leaderboard"/></title>
+    </sect1>
+    <sect2>
+      <title>Leaderboard<anchor id="game-board-note"/><anchor id="game-leaderboard"/></title>
+    </sect2>
+    <sect2>
+      <title>Web games</title>
+      <para><anchor id="games-lumin-note"/>Loads when you open Games.</para>
+      <sect1 id="games-lumin">
+        <para/>
+      </sect1>
+      <para>(3 </para>
+    </sect2>
+  </sect1>
+  <sect1>
+    <title>Music</title>
+    <para><anchor id="music-q"/> Search </para>
+    <sect1 id="music-discover">
+      <title>Discover</title>
+      <para>Pick a mix to start, or search for anything up top.</para>
+      <sect2 id="md-mixes">
+        <para/>
+      </sect2>
+      <title><anchor id="md-list-title"/>For you</title>
+      <para>Play all Shuffle More like this <anchor id="md-list"/></para>
+    </sect1>
+    <sect2>
+      <title>Discover</title>
+      <para>Pick a mix to start, or search for anything up top.</para>
+      <sect2 id="md-mixes">
+        <para/>
+      </sect2>
+    </sect2>
+    <sect2>
+      <title><anchor id="md-list-title"/>For you</title>
+      <para>Play all Shuffle More like this <anchor id="md-list"/></para>
+      <sect1 id="music-found">
+        <para>Discover </para>
+        <sect2 id="music-filters">
+          <para>Songs Videos <anchor id="music-results"/></para>
+        </sect2>
+      </sect1>
+      <sect1 id="music-player">
+        <para/>
+        <sect2 id="music-frame-box">
+          <para/>
+          <sect3 id="music-yt">
+            <para/>
+          </sect3>
+          <sect3 id="music-art">
+            <para><anchor id="music-art-tag"/>Audio</para>
+          </sect3>
+          <sect3 id="music-idle">
+            <para>Nothing playing yet</para>
+          </sect3>
+        </sect2>
+        <para><anchor id="mp-title"/>Nothing playing <anchor id="mp-artist"/>Pick a song or a mix </para>
+        <para><anchor id="mp-cur"/>0:00<anchor id="mp-dur"/>0:00</para>
+      </sect1>
+    </sect2>
+    <sect2>
+      <title>Up next</title>
+      <para>Clear</para>
+    </sect2>
+    <sect2>
+      <title><anchor id="music-queue"/>Recently played</title>
+      <para><anchor id="music-recent"/>(3 </para>
+    </sect2>
+  </sect1>
+  <sect1>
+    <title>About</title>
+    <para>(3</para>
+  </sect1>
+  <sect1>
+    <title>About Bunni</title>
+    <para>One page with a few apps in it: Entertainment, a tabbed Browser, Games with a shared leaderboard, Music, Chat, viCe and AI.</para>
+    <para>Sign up with a @username and your scores and chat follow you to every device. Or stay a guest; scores still save on this device.</para>
+    <para>Settings (the gear at the top right, or Alt S) has twelve sections: appearance, home screen, taskbar, location &amp; weather, motion, browser, language, accessibility and more.</para>
+    <para>Chat is built in: the button at the top of the home screen, or the chat icon on the taskbar. Your picture, bio and banner live in Settings → Account.</para>
+    <para><anchor id="about-discord"/>Join the Bunni DiscordNews, requests and the community. ↗ </para>
+    <para>(3 </para>
+  </sect1>
+  <sect1>
+    <title>viCe</title>
+    <para>How it works Companies Controversies Updates Your rights Sources </para>
+    <sect1 id="vice-scroll">
+      <para>School web filters, explained</para>
+      <para>viCe</para>
+      <para>Lightspeed, GoGuardian, Securly, Gaggle and Linewize: how they work, what they can see, the controversies and what changed lately.</para>
+      <sect2 id="vice-body">
+        <para>Loading…</para>
+      </sect2>
+    </sect1>
+    <para>(3 </para>
+  </sect1>
+  <sect1>
+    <title>AI</title>
+    <sect1 id="ai-pick">
+      <para>Bunni AI Akash Carpathian Duck.ai </para>
+    </sect1>
+    <para>New chat</para>
+    <sect1 id="ai-app">
+      <para/>
+      <sect2 id="ai-chat">
+        <para/>
+        <sect3 id="ai-log">
+          <para/>
+        </sect3>
+        <para><anchor id="ai-input"/> </para>
+        <para><anchor id="ai-status"/>Bunni AI can get things wrong, so check important stuff. Don't share private info.</para>
+      </sect2>
+      <sect2 id="ai-ext">
+        <para/>
+      </sect2>
+    </sect1>
+    <para>(3 </para>
+  </sect1>
+  <sect1>
+    <title>Chat</title>
+    <para><anchor id="notif-count"/>0 </para>
+    <sect1 id="notif-list">
+      <para/>
+    </sect1>
+    <para>Profile </para>
+    <sect1 id="dm">
+      <para/>
+      <sect2 id="auth-panel">
+        <title>Sign in to chat</title>
+        <para>Servers, channels and direct messages, with the same Bunni account you use everywhere else.</para>
+        <para>Log in Create account </para>
+        <para>@username <anchor id="auth-username"/> Display name <anchor id="auth-display"/> Email (optional) <anchor id="auth-email"/> Password <anchor id="auth-password"/> Log in </para>
+        <sect3 id="auth-status">
+          <para/>
+        </sect3>
+      </sect2>
+      <sect2 id="dc-app">
+        <para/>
+        <sect3 id="dc-server-list">
+          <para/>
+        </sect3>
+        <para>Direct messages </para>
+        <para><anchor id="dc-cat-channels"/>Direct messages</para>
+        <sect3 id="dc-channel-list">
+          <para/>
+        </sect3>
+        <para>+ Add channel </para>
+        <para>People</para>
+        <para><anchor id="dm-user-list"/>Blocked · <anchor id="blocked-count"/>0</para>
+        <sect3 id="blocked-list">
+          <para/>
+        </sect3>
+        <para>+ <anchor id="me-display"/>Display Name<anchor id="me-username"/>@username </para>
+        <para><anchor id="dc-channel-icon"/># </para>
+        <title><anchor id="peer-display"/>general</title>
+        <para><anchor id="peer-handle"/>Everyone in this channel </para>
+        <para>Block </para>
+        <sect3 id="dm-messages">
+          <para/>
+        </sect3>
+        <sect3 id="dc-call-invite">
+          <para><anchor id="dc-call-invite-text"/>Someone is calling you Accept Decline </para>
+        </sect3>
+        <para><anchor id="dm-input"/> Send </para>
+        <sect3 id="dm-emoji-pop">
+          <para/>
+        </sect3>
+        <para>New messages ↓ </para>
+      </sect2>
+      <sect2 id="call-box">
+        <para><anchor id="call-status"/>Connecting… End </para>
+      </sect2>
+      <para><anchor id="chat-loading"/>Loading chat…</para>
+    </sect1>
+    <sect2>
+      <title>Sign in to chat</title>
+      <para>Servers, channels and direct messages, with the same Bunni account you use everywhere else.</para>
+      <para>Log in Create account </para>
+      <para>@username <anchor id="auth-username"/> Display name <anchor id="auth-display"/> Email (optional) <anchor id="auth-email"/> Password <anchor id="auth-password"/> Log in </para>
+      <sect3 id="auth-status">
+        <para/>
+      </sect3>
+      <sect2 id="dc-app">
+        <para/>
+        <sect3 id="dc-server-list">
+          <para/>
+        </sect3>
+        <para>Direct messages </para>
+        <para><anchor id="dc-cat-channels"/>Direct messages</para>
+        <sect3 id="dc-channel-list">
+          <para/>
+        </sect3>
+        <para>+ Add channel </para>
+        <para>People</para>
+        <para><anchor id="dm-user-list"/>Blocked · <anchor id="blocked-count"/>0</para>
+        <sect3 id="blocked-list">
+          <para/>
+        </sect3>
+        <para>+ <anchor id="me-display"/>Display Name<anchor id="me-username"/>@username </para>
+        <para><anchor id="dc-channel-icon"/># </para>
+        <title><anchor id="peer-display"/>general</title>
+        <para><anchor id="peer-handle"/>Everyone in this channel </para>
+        <para>Block </para>
+        <sect3 id="dm-messages">
+          <para/>
+        </sect3>
+        <sect3 id="dc-call-invite">
+          <para><anchor id="dc-call-invite-text"/>Someone is calling you Accept Decline </para>
+        </sect3>
+        <para><anchor id="dm-input"/> Send </para>
+        <sect3 id="dm-emoji-pop">
+          <para/>
+        </sect3>
+        <para>New messages ↓ </para>
+      </sect2>
+    </sect2>
+    <sect2>
+      <title><anchor id="peer-display"/>general</title>
+      <para><anchor id="peer-handle"/>Everyone in this channel </para>
+      <para>Block </para>
+      <sect3 id="dm-messages">
+        <para/>
+      </sect3>
+      <sect3 id="dc-call-invite">
+        <para><anchor id="dc-call-invite-text"/>Someone is calling you Accept Decline </para>
+      </sect3>
+      <para><anchor id="dm-input"/> Send </para>
+      <sect3 id="dm-emoji-pop">
+        <para/>
+      </sect3>
+      <para>New messages ↓ </para>
+      <sect2 id="call-box">
+        <para><anchor id="call-status"/>Connecting… End </para>
+      </sect2>
+      <para><anchor id="chat-loading"/>Loading chat…</para>
+      <sect1 id="notif-toasts">
+        <para/>
+      </sect1>
+      <sect1 id="ctx-menu">
+        <para/>
+      </sect1>
+      <sect1 id="settings-scrim">
+        <para>
+          <note>
+            <remark>================= SETTINGS (built by js/settings.js) =================</remark>
+          </note>
+        </para>
+      </sect1>
+    </sect2>
+  </sect1>
+  <sect1>
+    <title>Settings</title>
+    <para>✕ </para>
+    <sect1 id="set-pane">
+      <para/>
+    </sect1>
+    <sect1 id="sc-modal">
+      <title><note><remark>================= ADD SHORTCUT =================</remark></note>Add a shortcut</title>
+      <para>Bunni apps</para>
+      <sect2 id="sc-app-pick">
+        <para/>
+      </sect2>
+      <para>Website</para>
+      <para>Name<anchor id="sc-name"/> Address<anchor id="sc-url"/> </para>
+      <para><anchor id="sc-msg"/>Cancel Add </para>
+    </sect1>
+  </sect1>
+  <sect1>
+    <title><note><remark>================= ADD SHORTCUT =================</remark></note>Add a shortcut</title>
+    <note>
+      <remark>================= ADD SHORTCUT =================</remark>
+    </note>
+    <para>Bunni apps</para>
+    <sect2 id="sc-app-pick">
+      <para/>
+    </sect2>
+    <para>Website</para>
+    <para>Name<anchor id="sc-name"/> Address<anchor id="sc-url"/> </para>
+    <para><anchor id="sc-msg"/>Cancel Add </para>
+    <sect1 id="onboarding">
+      <para>
+        <note>
+          <remark>================= ONBOARDING =================</remark>
+        </note>
+      </para>
+      <sect2 id="ob-dots">
+        <para>
+          <anchor id="ob-step-n"/>
+        </para>
+      </sect2>
+      <para>(3</para>
+      <title>Let's set you up.</title>
+      <para>A few quick choices and you're in.</para>
+      <title>Pick a theme</title>
+      <para>Change it any time in Settings.</para>
+      <sect2 id="ob-theme">
+        <para/>
+      </sect2>
+      <title>Set up an account</title>
+      <para>Accounts keep your scores and chat on every device.</para>
+      <sect2 id="ob-acct-opts">
+        <para>→Log in ＋Sign up ☺Continue as guest ⏱Do it later </para>
+      </sect2>
+      <para>@username<anchor id="ob-user"/> Display name<anchor id="ob-display"/> Email (optional)<anchor id="ob-email"/> Password<anchor id="ob-pass"/> </para>
+      <title><anchor id="ob-auth-msg"/>Pick a language</title>
+      <para>English is the default.</para>
+      <sect2 id="ob-langs">
+        <para/>
+      </sect2>
+      <para><anchor id="ob-discord"/>Join the Bunni DiscordNews, requests and the community. ↗ </para>
+      <para>Back Skip Next </para>
+    </sect1>
+  </sect1>
+  <sect1>
+    <title>Let's set you up.</title>
+    <para>A few quick choices and you're in.</para>
+  </sect1>
+  <sect1>
+    <title>Pick a theme</title>
+    <para>Change it any time in Settings.</para>
+    <sect2 id="ob-theme">
+      <para/>
+    </sect2>
+  </sect1>
+  <sect1>
+    <title>Set up an account</title>
+    <para>Accounts keep your scores and chat on every device.</para>
+    <sect2 id="ob-acct-opts">
+      <para>→Log in ＋Sign up ☺Continue as guest ⏱Do it later </para>
+    </sect2>
+    <para>@username<anchor id="ob-user"/> Display name<anchor id="ob-display"/> Email (optional)<anchor id="ob-email"/> Password<anchor id="ob-pass"/> </para>
+  </sect1>
+  <sect1>
+    <title><anchor id="ob-auth-msg"/>Pick a language</title>
+    <para>English is the default.</para>
+    <sect2 id="ob-langs">
+      <para/>
+    </sect2>
+    <para><anchor id="ob-discord"/>Join the Bunni DiscordNews, requests and the community. ↗ </para>
+    <para>Back Skip Next </para>
+    <para/>
+  </sect1>
+</article>
