@@ -1,0 +1,11 @@
+{
+  "name": "bunni-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wisp relay for Bunni when its files are on a static host. Only /wisp/ and /healthz.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node relay.js" },
+  "dependencies": { "@mercuryworkshop/wisp-js": "0.5.3" }
+}
