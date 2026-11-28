@@ -1,0 +1,313 @@
+/* =====================================================================
+ * Bunni v4 polish: smoother, snappier motion.
+ * - Nothing turns square while it animates: pressed buttons stay round
+ *   (they just squish), and shape changes go from one rounded shape to
+ *   another instead of passing through a square.
+ * - Rounded corners use a spring that doesn't overshoot, so corners
+ *   never dip below their resting radius mid-animation.
+ * - Shorter waits before things appear and faster hover responses.
+ * - Every home shortcut gets the same soft shape behind it on hover.
+ * ===================================================================== */
+
+/* ---------- 1. press states: squish, stay round ---------- */
+.btn, .pill-btn, .chip, .icon-btn {
+  transition: border-radius .3s var(--spring-calm), transform .3s var(--spring), background-color .2s var(--emph), color .2s, box-shadow .2s, filter .2s;
+}
+.btn:active, .pill-btn:active, .chip:active { border-radius: var(--r-full); transform: scale(.94); }
+.icon-btn:active { border-radius: 50%; transform: scale(.88); }
+.app-home { transition: border-radius .3s var(--spring-calm), transform .3s var(--spring); }
+.app-home:active { border-radius: var(--r-full); transform: scale(.9); }
+.br-newtab { transition: transform .35s var(--spring), border-radius .3s var(--spring-calm); }
+.br-newtab:hover { border-radius: var(--r-full); transform: rotate(90deg); }
+.lang { transition: background-color .2s, color .2s, border-radius .3s var(--spring-calm), transform .3s var(--spring); }
+.lang:hover { border-radius: var(--r-xl); }
+.chip-pick { transition: background-color .2s, border-radius .3s var(--spring-calm), transform .3s var(--spring); }
+.tl-ico { transition: border-radius .3s var(--spring-calm), transform .3s var(--spring); }
+.tl-app:active .tl-ico { border-radius: 50%; transform: scale(.88); }
+.qs-tile { transition: background-color .2s, color .2s, border-radius .3s var(--spring-calm), transform .3s var(--spring) !important; }
+.qs-tile:active { border-radius: var(--r-full); transform: scale(.95); }
+.qs-acc { transition: border-radius .3s var(--spring-calm), transform .35s var(--spring); }
+.in-skip { transition: background-color .2s, transform .3s var(--spring), border-radius .3s var(--spring-calm); }
+.in-skip:active { border-radius: 999px; transform: scale(.94); }
+.opt { transition: background-color .2s, border-radius .3s var(--spring-calm), transform .3s var(--spring) !important; }
+
+/* ---------- 2. shape swaps morph between rounded shapes (never via a square) ----------
+   Before, these went from "no clip" to a cookie shape with the corners set to 0, so turning
+   one off showed a square for a moment while the corners grew back. Now both ends are shapes. */
+.opt-ico { clip-path: var(--squircle); transition: clip-path .45s var(--spring-calm), transform .45s var(--spring), background-color .25s, color .25s !important; }
+.opt:hover .opt-ico { border-radius: var(--r-s); clip-path: var(--circle); }
+.opt.on .opt-ico { border-radius: var(--r-s); clip-path: var(--cookie9); }
+.qs-ico { clip-path: var(--circle); transition: clip-path .45s var(--spring-calm), transform .45s var(--spring), background-color .25s; }
+.qs-tile.on .qs-ico { border-radius: 50%; }
+.set-nav-ico { clip-path: var(--circle); transition: clip-path .45s var(--spring-calm), transform .5s var(--spring), background-color .25s, color .25s; }
+.set-nav-item.on .set-nav-ico { border-radius: 50%; }
+.tb-start-shape { clip-path: var(--squircle); border-radius: 0; transition: clip-path .45s var(--spring-calm), transform .45s var(--spring); }
+.tb-start:hover .tb-start-shape { border-radius: 0; clip-path: var(--circle); }
+.tb-start.open .tb-start-shape { border-radius: 0; clip-path: var(--cookie9); }
+.cal-grid span.today, .game-board li:first-child .gb-pos { border-radius: 50%; }
+.dc-chan-icon { clip-path: var(--circle); }
+
+/* pop-ups: no blur filter while they grow (blur + rounded glass rendered as a square box in Chromium) */
+@keyframes popUp { from { opacity: 0; transform: translateY(24px) scale(.88); } 35% { opacity: 1; } }
+@keyframes popSide { from { opacity: 0; transform: scale(.88); } 35% { opacity: 1; } }
+.tb-pop { animation-duration: .42s; }
+@keyframes inZoom { from { transform: scale(4); opacity: 0; } 40% { opacity: 1; } }
+/* the setup card starts as a round blob and settles into its rounded card shape without overshooting into a square */
+@keyframes cardIn { from { opacity: 0; transform: scale(.7) translateY(40px); border-radius: 50%; } 30% { opacity: 1; } 60% { border-radius: var(--r-xxl); } }
+.ob-card { animation: cardIn .7s var(--spring) both; }
+
+/* ---------- 3. snappier: less waiting before things appear ---------- */
+.sc { animation-duration: .65s; animation-delay: calc(min(var(--i), 10) * 35ms + .08s); }
+.sc-ico { transition: border-radius .32s var(--spring-calm), transform .32s var(--spring), background-color .25s, box-shadow .25s; }
+.sc-ico svg { transition: transform .32s var(--spring); }
+.sc-btn:active .sc-ico { border-radius: 50%; transform: scale(.9); transition-duration: .15s; }
+.tb-app { animation-delay: calc(var(--n) * 30ms + .12s) !important; animation-duration: .45s !important; }
+.tb-ico { transition: transform .3s var(--spring); }
+.tb-app:hover .tb-tip { transition-delay: .2s; }
+.app.app-enter { animation-duration: .5s; }
+.app.app-enter .app-bar > * { animation-duration: .45s; animation-delay: calc(.04s + var(--k, 0) * 30ms); }
+.app.app-leave { animation-duration: .36s; }
+.desktop.home-back .home { animation-duration: .42s; }
+.topbar-right { animation-delay: .03s; }
+.set-nav-item { animation-duration: .4s !important; animation-delay: calc(var(--n) * 14ms) !important; }
+.srow { animation-duration: .38s !important; animation-delay: calc(min(var(--n), 10) * 14ms) !important; }
+.tl-app { animation-duration: .38s !important; animation-delay: calc(var(--n) * 16ms) !important; }
+.qs-tile { animation-duration: .38s !important; animation-delay: calc(var(--n) * 20ms) !important; }
+.qs-acc { animation-delay: calc(var(--n) * 14ms + .05s) !important; }
+.wxp-hour { animation-delay: calc(var(--n) * 18ms + .06s) !important; }
+.wxp-day { animation-delay: calc(var(--n) * 22ms + .08s) !important; }
+.ob-step.ob-in > *, .ob-step.ob-in .ob-hello > * { animation-duration: .5s; }
+.gc-ch { animation-duration: .5s; }
+.dd-item, .nt-q, .sr-list li, .lang { animation-duration: .4s !important; }
+
+/* ---------- 4. the same hover shape behind every shortcut ----------
+   The shape used to be the tile's own colour at half strength, so on pale tiles (YouTube, Add,
+   mono style) it was almost invisible. Each tile now has a clearly visible halo colour. */
+.sc-ico { --halo: color-mix(in oklab, var(--c) 55%, var(--primary)); }
+.sc:nth-child(3n+2) .sc-ico { --halo: color-mix(in oklab, var(--c) 50%, var(--tert)); }
+.sc:nth-child(3n) .sc-ico { --halo: color-mix(in oklab, var(--c) 50%, var(--sec-hue)); }
+.sc-ico.sc-ico-discord { --halo: #8d95ff; }
+.sc-ico.sc-ico-youtube { --halo: #ff4d6d; }
+.sc.sc-add .sc-ico { --halo: color-mix(in oklab, var(--primary) 55%, var(--sc-high)); }
+:root[data-tilestyle="mono"] .sc .sc-ico { --halo: var(--outline) !important; }
+:root[data-tilestyle="mono"] .sc.sc-add .sc-ico { --halo: color-mix(in oklab, var(--primary) 45%, var(--sc-high)) !important; }
+.sc-ico::before {
+  inset: -11px; background: var(--halo); clip-path: var(--cookie9);
+  transform: scale(.55) rotate(-50deg); opacity: 0;
+  transition: transform .45s var(--spring), opacity .18s ease;
+}
+.sc-btn:hover .sc-ico::before, .sc-btn:focus-visible .sc-ico::before, .sc-btn:active .sc-ico::before { transform: scale(1) rotate(0); opacity: .5; }
+.sc-btn:focus-visible .sc-ico { border-radius: 50%; transform: translateY(-4px); }
+/* the remove (×) button sits above the halo */
+.sc-rm { z-index: 3; }
+
+
+/* =====================================================================
+ * Intro trailer v4: longer and more "launch ad" (about 12 s)
+ * ===================================================================== */
+/* scene 6: Material You montage — widgets fly in over a huge morphing shape */
+.in-s6 { background: radial-gradient(120% 90% at 30% 20%, var(--pc), color-mix(in oklab, var(--pc) 40%, #0b0a0e) 70%); color: var(--on-pc); overflow: hidden; perspective: 1200px; }
+.in-blob { position: absolute; width: 120vmin; height: 120vmin; left: 50%; top: 50%; margin: -60vmin; background: color-mix(in oklab, var(--accent) 55%, transparent); opacity: .55; }
+.in-blob.b2 { width: 70vmin; height: 70vmin; margin: -35vmin; left: 78%; top: 22%; background: var(--tert-c); opacity: .8; }
+.in-s6.on .in-blob { animation: loaderMorph 1.8s var(--spring-calm) both, spin 1.8s var(--emph) both, inBlobIn 1.8s var(--spring) both; }
+.in-s6.on .in-blob.b2 { animation-direction: reverse, normal, normal; }
+@keyframes inBlobIn { from { transform: scale(.2); } }
+.in-ui { position: absolute; inset: 7vh 0; }
+.in-w { position: absolute; background: color-mix(in oklab, var(--sc-high) 88%, transparent); color: var(--on-surface); border-radius: 28px; padding: 1rem 1.3rem; box-shadow: 0 24px 60px rgba(0,0,0,.35); display: grid; gap: .2rem; font-weight: 850; backdrop-filter: blur(10px); }
+.in-s6.on .in-w { animation: inWIn .75s var(--spring) both; animation-delay: calc(var(--d) * 90ms + .1s); }
+@keyframes inWIn { from { opacity: 0; transform: translate3d(var(--fx, 0), var(--fy, 40vh), -400px) rotate(var(--fr, 0deg)) scale(.6); } 40% { opacity: 1; } }
+.in-w-clock { left: 8vw; top: 9vh; --fx: -40vw; --fy: -10vh; --fr: -12deg; }
+.in-w-clock b { font-family: "Lilita One", var(--font); font-size: min(11vmin, 6rem); line-height: .9; color: var(--primary); }
+.in-w-clock small { color: var(--on-surface-var); }
+.in-w-wx { right: 9vw; top: 12vh; grid-template-columns: auto auto; align-items: center; column-gap: .8rem; --fx: 40vw; --fy: -20vh; --fr: 14deg; border-radius: 999px; padding: .8rem 1.6rem .8rem .9rem; }
+.in-w-wx b { font-size: 2.2rem; } .in-w-wx small { grid-column: 2; margin-top: -.4rem; color: var(--on-surface-var); }
+.in-sun { grid-row: span 2; width: 58px; height: 58px; background: #f5b301; clip-path: var(--sunny); animation: spin 6s linear infinite; }
+.in-w-sw { left: 12vw; bottom: 16vh; grid-auto-flow: column; align-items: center; gap: 1.2rem; --fx: -30vw; --fr: 8deg; border-radius: 999px; }
+.in-switch { width: 64px; height: 36px; border-radius: 999px; background: var(--sc-highest); position: relative; box-shadow: inset 0 0 0 2px var(--outline); }
+.in-switch i { position: absolute; left: 8px; top: 8px; width: 20px; height: 20px; border-radius: 50%; background: var(--outline); }
+.in-s6.on .in-switch { animation: inSwOn .3s ease 1.05s both; }
+.in-s6.on .in-switch i { animation: inThumb .5s var(--spring-bouncy) 1.05s both; }
+@keyframes inSwOn { to { background: var(--primary); box-shadow: none; } }
+@keyframes inThumb { to { left: 32px; top: 4px; width: 28px; height: 28px; background: var(--on-primary); } }
+.in-w-chat { right: 11vw; bottom: 22vh; background: none; box-shadow: none; padding: 0; gap: .4rem; backdrop-filter: none; --fx: 30vw; --fr: -6deg; }
+.in-bub { margin: 0; background: var(--sc-high); padding: .7rem 1.1rem; border-radius: 24px 24px 24px 8px; box-shadow: 0 16px 40px rgba(0,0,0,.3); justify-self: start; }
+.in-bub.me { background: var(--primary); color: var(--on-primary); border-radius: 24px 24px 8px 24px; justify-self: end; }
+.in-s6.on .in-bub.me { animation: inWIn .6s var(--spring) .75s both; }
+.in-w-sl { left: 34vw; top: 30vh; grid-auto-flow: column; align-items: center; gap: 1rem; --fy: -40vh; border-radius: 999px; }
+.in-slider { width: 160px; height: 16px; border-radius: 999px; background: var(--sc-highest); position: relative; overflow: hidden; }
+.in-slider i { position: absolute; inset: 0 auto 0 0; width: 20%; background: var(--primary); border-radius: inherit; }
+.in-s6.on .in-slider i { animation: inSlide2 .9s var(--spring) 1s both; }
+@keyframes inSlide2 { to { width: 82%; } }
+.in-w-tb { left: 50%; bottom: 2vh; transform: translateX(-50%); grid-auto-flow: column; gap: .5rem; border-radius: 999px; padding: .6rem .8rem; --fy: 30vh; }
+.in-s6.on .in-w-tb { animation-name: inTbIn; }
+@keyframes inTbIn { from { opacity: 0; transform: translate(-50%, 30vh) scale(.6); } 40% { opacity: 1; } to { transform: translateX(-50%); } }
+.in-w-tb span { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--sc-highest); color: var(--primary); }
+.in-w-tb span:first-child { background: var(--primary); color: var(--on-primary); border-radius: 18px; }
+.in-w-tb svg { width: 24px; height: 24px; }
+.in-cap { position: relative; z-index: 2; margin: 0; text-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.in-s6 .in-big { font-size: min(14vmin, 8.5rem); color: #fff; }
+.in-sub2 { position: relative; z-index: 2; margin: .4rem 0 0; font-weight: 900; letter-spacing: .3em; text-transform: uppercase; font-size: min(2.2vmin, .95rem); color: #fff; opacity: .85; }
+.in-s6.on .in-sub2 { animation: inKicker 1s var(--emph) .55s both; }
+.in-s6.on .in-cap .in-word > span { animation-delay: calc(.35s + var(--i) * 28ms); }
+
+/* scene 5 add-on: colour flood, one circle after another */
+.in-flood { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--c); transform: scale(0); }
+.in-s5.on .in-flood { animation: inFlood .55s var(--emph) calc(var(--i) * 120ms) both, fadeOut .35s ease .95s forwards; }
+@keyframes inFlood { to { transform: scale(400); } }
+.in-s5 .in-swatches, .in-s5 .in-big, .in-s5 .in-sub { position: relative; z-index: 1; }
+.in-s5.on .in-big > span { animation-delay: calc(.5s + var(--i) * 30ms); }
+.in-s5.on .in-swatches span { animation-delay: calc(.45s + var(--i) * 60ms); }
+
+/* scene 7: a shape that grows into the setup card */
+.in-s7 { background: #08070a; color: #fff; }
+.in-card { position: absolute; left: 50%; top: 50%; width: min(580px, 92vw); height: min(560px, 86vh); transform: translate(-50%, -50%); background: var(--sc-low); }
+.in-s7.on .in-card { animation: inCardMorph 1.2s var(--spring-calm) both; }
+@keyframes inCardMorph {
+  0% { clip-path: var(--cookie9); transform: translate(-50%, -50%) scale(.12) rotate(-90deg); }
+  45% { clip-path: var(--cookie9); transform: translate(-50%, -50%) scale(.5) rotate(0); }
+  100% { clip-path: var(--squircle); transform: translate(-50%, -50%) scale(1); }
+}
+.in-s7 .in-big { position: relative; z-index: 1; font-size: min(10vmin, 5.6rem); color: var(--on-surface); }
+.in-s7.on .in-big > span { animation-delay: calc(.25s + var(--i) * 24ms); }
+@media (max-width: 600px) {
+  .in-w-sl, .in-w-sw { display: none; }
+  .in-w-clock { left: 5vw; } .in-w-wx { right: 4vw; top: 30vh; } .in-w-chat { right: 4vw; bottom: 18vh; }
+  .in-w-tb span { width: 40px; height: 40px; }
+}
+
+/* taskbar tray buttons stay pill-shaped on hover (they used to flatten into a squarer shape) */
+.tb-wx:hover, .tb-clock:hover, .tb-clock.open { border-radius: var(--r-full); }
+
+/* =====================================================================
+ * Notifications: bells, badges, the panel, the Bunni menu block
+ * ===================================================================== */
+.tb-bell { position: relative; flex: none; width: 46px; height: 46px; border: 0; border-radius: 50%; background: none; color: var(--on-surface); display: grid; place-items: center; padding: 0; transition: background-color .2s, transform .3s var(--spring); }
+.tb-bell svg { width: 22px; height: 22px; transform-origin: 50% 10%; }
+.tb-bell:hover, .tb-bell.open { background: color-mix(in oklab, var(--on-surface) 8%, transparent); }
+.tb-bell.open { background: var(--sec-c); color: var(--on-sec-c); }
+.tb-bell:active { transform: scale(.9); }
+.tb-bell.has-new svg, .nf-home-bell.has-new svg { animation: bellRing 2.6s var(--emph) 1s 2; }
+@keyframes bellRing { 0%, 30%, 100% { transform: none; } 5% { transform: rotate(16deg); } 10% { transform: rotate(-14deg); } 15% { transform: rotate(9deg); } 20% { transform: rotate(-6deg); } 25% { transform: rotate(3deg); } }
+.nf-badge { position: absolute; top: 4px; right: 3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--primary); color: var(--on-primary); font-size: .66rem; font-weight: 900; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--sc-low); animation: popIn .4s var(--spring) both; }
+.nf-badge[hidden] { display: none; }
+.nf-home-bell { position: relative; }
+.nf-home-bell[hidden] { display: none; }
+.tb-start::after { content: ""; position: absolute; top: 4px; right: 4px; width: 10px; height: 10px; border-radius: 50%; background: var(--tert); box-shadow: 0 0 0 2px var(--sc-low); transform: scale(0); transition: transform .35s var(--spring); }
+.tb-start.has-new::after { transform: scale(1); }
+.tb-start { position: relative; }
+
+.nf-panel { width: min(400px, calc(100vw - 16px)); padding: .9rem; }
+.nf-panel.from-top { transform-origin: top right; }
+.nf-head { display: flex; align-items: center; gap: .3rem; padding: 0 .1rem .2rem .4rem; }
+.nf-head h3 { margin: 0 auto 0 0; font-family: var(--display); font-weight: 400; font-size: 1.45rem; }
+.nf-filters { display: flex; gap: .4rem; margin: .4rem 0 .7rem .2rem; }
+.nf-filters .chip-pick { padding: .4rem .9rem; border-radius: var(--r-full); }
+.nf-list { display: grid; gap: 4px; }
+.nf-row { display: flex; align-items: flex-start; gap: .75rem; width: 100%; border: 0; text-align: left; color: var(--on-surface); background: var(--sc-high); padding: .7rem .8rem .7rem .7rem; border-radius: var(--r-xs); position: relative; animation: rise .35s var(--spring) both; animation-delay: calc(min(var(--n), 8) * 18ms); transition: background-color .2s, border-radius .3s var(--spring-calm); }
+.nf-list .nf-row:first-child { border-top-left-radius: var(--r-l); border-top-right-radius: var(--r-l); }
+.nf-list .nf-row:last-child { border-bottom-left-radius: var(--r-l); border-bottom-right-radius: var(--r-l); }
+.nf-row:hover { background: var(--sc-highest); }
+.nf-row.unread { background: color-mix(in oklab, var(--pc) 70%, var(--sc-high)); }
+.nf-ico { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border-radius: 50%; background: var(--sc-highest); color: var(--primary); clip-path: var(--circle); transition: clip-path .4s var(--spring-calm); }
+.nf-ico svg { width: 20px; height: 20px; }
+.nf-update .nf-ico { background: var(--tert-c); color: var(--on-tert-c); clip-path: var(--cookie9); }
+.nf-call .nf-ico { background: var(--sec-c); color: var(--on-sec-c); }
+.nf-row:hover .nf-ico { clip-path: var(--flower8); }
+.nf-txt { flex: 1; min-width: 0; display: grid; gap: .15rem; }
+.nf-top { display: flex; align-items: baseline; gap: .5rem; }
+.nf-top b { flex: 1; min-width: 0; font-weight: 900; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-top time { flex: none; font-size: .72rem; font-weight: 850; color: var(--on-surface-var); }
+.nf-txt small { color: var(--on-surface-var); font-size: .82rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nf-dot { position: absolute; right: .7rem; bottom: .8rem; width: 9px; height: 9px; border-radius: 50%; background: var(--primary); }
+.nf-empty { display: grid; justify-items: center; gap: .3rem; padding: 1.4rem 1rem 1.2rem; text-align: center; }
+.nf-empty-shape { width: 76px; height: 76px; display: grid; place-items: center; background: var(--pc); color: var(--on-pc); clip-path: var(--cookie9); margin-bottom: .4rem; animation: spin 30s linear infinite; }
+.nf-empty-shape svg { width: 30px; height: 30px; }
+.nf-empty small { color: var(--on-surface-var); }
+.nf-foot { display: flex; justify-content: flex-end; margin-top: .5rem; }
+.nf-hint { margin: .7rem .3rem 0; font-size: .8rem; }
+.tl-notifs { margin-top: .2rem; }
+.tl-nf-head { display: flex; align-items: center; justify-content: space-between; }
+.tl-nf-head .drawer-label { margin: 1rem .3rem .5rem; }
+.tl-nf-head .pill-btn { min-height: 32px; padding: .3rem .8rem; }
+.tl-notifs .nf-row { border-radius: var(--r-l) !important; margin-bottom: 4px; }
+.nf-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: .3rem; border-radius: 10px; background: var(--primary); color: var(--on-primary); font-size: .7rem; letter-spacing: 0; vertical-align: 1px; }
+.tl-nf-none { margin: 0 .4rem .2rem; }
+/* chat's old bell is replaced by the notification centre */
+.chat-app .notif-bar { display: none; }
+
+/* What's new */
+.nf-wn-scrim { position: fixed; inset: 0; z-index: 90; background: var(--scrim); animation: fade .25s ease both; }
+.nf-wn { width: min(500px, 100%); max-height: 88vh; overflow: auto; }
+.nf-wn h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2rem; }
+.nf-wn .hint { margin: -.4rem 0 .2rem; }
+.nf-wn-art { position: relative; height: 120px; display: grid; place-items: center; margin-bottom: .2rem; }
+.nf-wn-art span { position: absolute; }
+.nf-wn-art .w1 { width: 120px; height: 120px; background: var(--primary); clip-path: var(--burst); animation: spin 18s linear infinite, popIn .7s var(--spring) both; }
+.nf-wn-art .w2 { width: 46px; height: 46px; background: var(--tert-c); clip-path: var(--flower8); left: calc(50% + 62px); top: 0; animation: spin 10s linear infinite reverse, popIn .7s var(--spring) .1s both; }
+.nf-wn-art .w3 { width: 30px; height: 30px; background: var(--sec-c); border-radius: 50%; right: calc(50% + 70px); bottom: 8px; animation: popIn .7s var(--spring) .15s both; }
+.nf-wn-art b { position: relative; font-family: var(--display); font-weight: 400; font-size: 2rem; color: var(--on-primary); animation: popIn .6s var(--spring) .1s both; }
+.nf-wn-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.nf-wn-list li { background: var(--sc-highest); padding: .75rem 1rem .75rem 2.6rem; border-radius: var(--r-xs); position: relative; font-weight: 700; line-height: 1.4; animation: rise .4s var(--spring) both; animation-delay: calc(var(--n) * 35ms + .1s); }
+.nf-wn-list li:first-child { border-top-left-radius: var(--r-l); border-top-right-radius: var(--r-l); }
+.nf-wn-list li:last-child { border-bottom-left-radius: var(--r-l); border-bottom-right-radius: var(--r-l); }
+.nf-wn-list li::before { content: ""; position: absolute; left: 1rem; top: 1.05rem; width: 12px; height: 12px; background: var(--primary); clip-path: var(--cookie4); }
+
+/* =====================================================================
+ * Profile (Settings → Account) + small avatars around Bunni
+ * ===================================================================== */
+.pf-av { width: 28px; height: 28px; flex: none; border-radius: 50%; overflow: hidden; display: inline-grid; place-items: center; background: var(--pf, var(--primary)); color: var(--on-primary); font-weight: 900; font-size: .8rem; }
+.pf-av img { width: 100%; height: 100%; object-fit: cover; }
+#account-chip.has-av { padding-left: .35rem; }
+#account-chip.has-av::before { display: none; }
+#account-chip.has-av span:last-child { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-editor { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.pf-card { background: var(--sc-lowest); border-radius: var(--r-xl); overflow: hidden; padding-bottom: 1rem; box-shadow: var(--elev-1); position: sticky; top: 0; }
+.pf-banner { height: 120px; background-color: var(--pc); background-size: cover; background-position: center; position: relative; overflow: hidden; transition: background-color .4s var(--emph); }
+.pf-banner-shape { position: absolute; width: 150px; height: 150px; right: -40px; top: -50px; background: color-mix(in srgb, #fff 18%, transparent); clip-path: var(--cookie9); animation: spin 30s linear infinite; }
+.pf-banner.has-img .pf-banner-shape { display: none; }
+.pf-banner-edit { position: absolute; right: .6rem; top: .6rem; z-index: 2; display: inline-flex; align-items: center; gap: .35rem; border: 0; border-radius: var(--r-full); padding: .4rem .8rem .4rem .55rem; background: rgba(12,10,16,.55); color: #fff; font-weight: 850; font-size: .78rem; backdrop-filter: blur(8px); transition: background-color .2s, transform .3s var(--spring); }
+.pf-banner-edit svg { width: 18px; height: 18px; }
+.pf-banner-edit:hover { background: rgba(12,10,16,.8); }
+.pf-banner-edit:active { transform: scale(.94); }
+.pf-row { display: flex; align-items: flex-end; gap: .8rem; padding: 0 1rem; margin-top: -42px; position: relative; pointer-events: none; }
+.pf-row > * { pointer-events: auto; }
+.pf-avatar { position: relative; width: 88px; height: 88px; flex: none; border: 0; padding: 0; border-radius: 50%; background: var(--sc-lowest); display: grid; place-items: center; transition: transform .3s var(--spring); }
+.pf-avatar-in { width: 78px; height: 78px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: var(--pf); color: var(--on-primary); font-family: var(--display); font-size: 2.2rem; transition: border-radius .35s var(--spring-calm); }
+.pf-avatar-in img { width: 100%; height: 100%; object-fit: cover; }
+.pf-avatar:hover .pf-avatar-in { border-radius: 36%; }
+.pf-avatar:active { transform: scale(.94); }
+.pf-avatar-cam { position: absolute; right: 0; bottom: 2px; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; box-shadow: 0 0 0 3px var(--sc-lowest); }
+.pf-avatar-cam svg { width: 16px; height: 16px; }
+.pf-names { min-width: 0; display: grid; padding-bottom: .3rem; line-height: 1.15; }
+.pf-display { font-family: var(--display); font-weight: 400; font-size: 1.35rem; color: var(--pf); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-user { font-style: normal; font-size: .8rem; font-weight: 800; color: var(--on-surface-var); }
+.pf-bio-view { margin: .7rem 1rem 0; padding: .65rem .85rem; background: var(--sc-high); border-radius: var(--r-l); font-weight: 650; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pf-bio-view.empty { color: var(--on-surface-var); font-style: italic; }
+.pf-fields { display: grid; gap: .8rem; }
+.pf-bio-field textarea { font: inherit; font-weight: 700; color: var(--on-surface); background: var(--sc-highest); border: 0; border-bottom: 2px solid var(--outline); border-radius: var(--r-s) var(--r-s) 4px 4px; padding: .65rem .8rem; resize: vertical; outline: none; min-height: 72px; }
+.pf-bio-field textarea:focus { border-bottom-color: var(--primary); }
+.pf-bio-field em { font-style: normal; float: right; font-weight: 800; }
+.pf-pick { display: grid; gap: .4rem; }
+.pf-pick-l { font-size: .8rem; font-weight: 800; color: var(--on-surface-var); }
+.pf-dots { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pf-dot { position: relative; width: 34px; height: 34px; border: 0; padding: 0; border-radius: 50%; background: var(--dot, var(--sc-highest)); cursor: pointer; animation: popIn .4s var(--spring) both; animation-delay: calc(var(--n, 0) * 20ms); transition: border-radius .3s var(--spring-calm), transform .3s var(--spring), box-shadow .2s; box-shadow: inset 0 0 0 1px color-mix(in srgb, #fff 15%, transparent); }
+.pf-dot:hover { transform: scale(1.08); }
+.pf-dot.on { border-radius: 32%; box-shadow: 0 0 0 3px var(--sc-high), 0 0 0 5px var(--dot, var(--primary)); }
+.pf-dot-custom { background: conic-gradient(#ff4d8d, #f5b301, #10b981, #0ea5e9, #8b5cf6, #ff4d8d); display: grid; place-items: center; overflow: hidden; }
+.pf-dot-custom.on { background: var(--dot); }
+.pf-dot-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.pf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.pf-actions [hidden] { display: none; }
+.pf-gap { flex: 1; }
+.pf-msg { margin: 0; min-height: 1.2em; }
+@media (max-width: 860px) { .pf-editor { grid-template-columns: 1fr; } .pf-card { position: static; } }
+
+/* the morphing loader keeps a rounded shape when animations are reduced or off (it used to show as a plain square) */
+.m3-loader { clip-path: var(--cookie9); }
+.chat-loading .m3-loader { display: block; }
+/* phones: the taskbar has no room for the bell; the Bunni menu (badge on its button) and the home bell cover it */
+@media (max-width: 600px) { .tb-bell { display: none; } }
+.sc.sc-add .sc-ico::before { background: var(--halo); }
+.sc.sc-add .sc-btn:hover .sc-ico::before, .sc.sc-add .sc-btn:focus-visible .sc-ico::before { opacity: .6; }
+.glance-wx:hover { border-radius: var(--r-full); }
+.ob-discord:hover, .invite-card:hover { border-radius: var(--r-xl); }
