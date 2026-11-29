@@ -61,7 +61,7 @@
 
   /* settings that are pure CSS: write them onto <html> as data-* attributes / variables */
   var ATTRS = ["contrast", "shape", "font", "wallpaper", "tileStyle", "tileSize", "homeLayout", "tbPosition",
-    "tbStyle", "tbAutoHide", "tbSize", "motion", "appAnim"];
+    "tbStyle", "tbAutoHide", "tbSize", "motion", "appAnim", "perf"];
   var FLAGS = ["displayHeadings", "glass", "tileLabels", "taskbar", "tbLabels", "bgSpin", "underlineLinks",
     "bigTargets", "boldText", "focusAlways", "chatButton", "parallax", "tbClock", "weatherAnim", "ripples", "notifBadge", "notifHomeBell"];
 

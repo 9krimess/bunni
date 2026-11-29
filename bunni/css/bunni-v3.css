@@ -1,3 +1,4 @@
+/* bunni-v3 wallpaper v3 mouse */
 /* =====================================================================
  * Bunni v3 additions (same Material You look as v2):
  * settings-driven looks, home glance + weather, taskbar, the new
@@ -42,11 +43,41 @@ body { font-size: calc(15px * var(--text-scale, 1)); }
   background: radial-gradient(60vmax 50vmax at 0% 0%, color-mix(in oklab, var(--pc) 80%, transparent), transparent 70%),
               radial-gradient(50vmax 45vmax at 100% 100%, color-mix(in oklab, var(--tert-c) 85%, transparent), transparent 70%),
               radial-gradient(40vmax 40vmax at 85% 10%, color-mix(in oklab, var(--sec-c) 80%, transparent), transparent 70%), var(--surface);
-  background-size: 140% 140%; animation: meshDrift 24s ease-in-out infinite alternate;
+  background-size: 140% 140%;
 }
-@keyframes meshDrift { to { background-position: 30% 20%, 70% 80%, 50% 0; } }
 :root[data-wallpaper="dots"] .desktop { background: radial-gradient(circle, var(--outline-var) 1.4px, transparent 1.6px) 0 0 / 22px 22px, var(--surface); }
 :root[data-wallpaper="image"] .desktop { background: linear-gradient(color-mix(in srgb, var(--surface) 35%, transparent), color-mix(in srgb, var(--surface) 55%, transparent)), var(--wall-img) center / cover no-repeat, var(--surface); }
+
+/* Dots and Gradient follow the mouse; no automatic/idle animation.
+   One clipped layer moves with transform-only smoothing. Auto-Lite keeps
+   this inexpensive response; explicit Lite On and reduced motion stop it. */
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :root:not([data-perf="on"])[data-motion="full"][data-parallax="on"]:is([data-wallpaper="dots"], [data-wallpaper="mesh"]) .desktop {
+    background: var(--surface);
+  }
+  :root:not([data-perf="on"])[data-motion="full"][data-parallax="on"]:is([data-wallpaper="dots"], [data-wallpaper="mesh"]) .bg-shapes::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    transform: translate(var(--wall-x, 0px), var(--wall-y, 0px));
+    transition: transform .3s ease-out;
+  }
+  :root:not([data-perf="on"])[data-motion="full"][data-parallax="on"][data-wallpaper="dots"] .bg-shapes::before {
+    inset: -40px;
+    background: radial-gradient(circle, var(--outline-var) 1.4px, transparent 1.6px) 0 0 / 22px 22px;
+  }
+  :root:not([data-perf="on"])[data-motion="full"][data-parallax="on"][data-wallpaper="mesh"] .bg-shapes::before {
+    inset: -14%;
+    background: radial-gradient(60vmax 50vmax at 0% 0%, color-mix(in oklab, var(--pc) 80%, transparent), transparent 70%),
+                radial-gradient(50vmax 45vmax at 100% 100%, color-mix(in oklab, var(--tert-c) 85%, transparent), transparent 70%),
+                radial-gradient(40vmax 40vmax at 85% 10%, color-mix(in oklab, var(--sec-c) 80%, transparent), transparent 70%), var(--surface);
+    background-size: 100% 100%;
+  }
+  :root.bunni-hidden:is([data-wallpaper="dots"], [data-wallpaper="mesh"]) .bg-shapes::before,
+  :root:is([data-wallpaper="dots"], [data-wallpaper="mesh"]) body:not([data-app="home"]) .bg-shapes::before {
+    transition: none;
+  }
+}
 
 /* glass off = no blur anywhere */
 :root[data-glass="off"] .ob, :root[data-glass="off"] .drawer-scrim, :root[data-glass="off"] .modal-scrim, :root[data-glass="off"] .taskbar, :root[data-glass="off"] .tb-pop, :root[data-glass="off"] .wxp-scrim { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

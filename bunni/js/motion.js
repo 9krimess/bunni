@@ -153,6 +153,35 @@
         });
       });
     }
+    /* Dots / Gradient: pointer-driven only, independent of automatic Lite.
+       CSS does the short smoothing; no animation loop runs while idle. */
+    var wall = document.getElementById("bg-shapes");
+    var wallRaf = 0, wallX = 0, wallY = 0;
+    var wallPointer = matchMedia("(hover: hover) and (pointer: fine)");
+    var wallReduce = matchMedia("(prefers-reduced-motion: reduce)");
+    function wallEnabled() {
+      var kind = P && P.get("wallpaper");
+      return wall && (kind === "dots" || kind === "mesh") &&
+        !reduced() && P.get("perf") !== "on" && pref("parallax") &&
+        !wallReduce.matches && wallPointer.matches && !document.hidden &&
+        window.BunniActiveApp === "home";
+    }
+    addEventListener("pointermove", function (e) {
+      if (!wallEnabled() || e.pointerType === "touch") return;
+      var mesh = P.get("wallpaper") === "mesh";
+      var x = Math.max(-.5, Math.min(.5, e.clientX / innerWidth - .5));
+      var y = Math.max(-.5, Math.min(.5, e.clientY / innerHeight - .5));
+      wallX = x * (mesh ? Math.min(180, innerWidth * .16) : 64);
+      wallY = y * (mesh ? Math.min(140, innerHeight * .16) : 64);
+      if (wallRaf) return;
+      wallRaf = requestAnimationFrame(function () {
+        wallRaf = 0;
+        if (!wallEnabled()) return;
+        wall.style.setProperty("--wall-x", wallX.toFixed(1) + "px");
+        wall.style.setProperty("--wall-y", wallY.toFixed(1) + "px");
+      });
+    });
+
     var logo = document.getElementById("logo-wrap");
     if (logo) logo.addEventListener("click", function () {
       logo.classList.remove("boing"); void logo.offsetWidth; logo.classList.add("boing");
