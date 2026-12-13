@@ -1,21 +1,20 @@
 {
-  "name": "bunni",
-  "version": "1.2.0",
-  "private": true,
-  "description": "Bunni with a built-in, self-hosted web proxy (Scramjet + libcurl/epoxy over Wisp), served from one Node deployment.",
+  "name": "kova",
+  "version": "2.1.0",
+  "description": "kova — chromium-shell proxy. scramjet v3 + epoxy transport, libcurl backup. bunniTok (search/profiles/lives), code tester, settings, files.",
   "type": "module",
-  "license": "UNLICENSED",
-  "engines": { "node": ">=20" },
+  "main": "server.js",
   "scripts": {
-    "postinstall": "node scripts/copy-vendor.js",
-    "start": "node server.js",
-    "build:static": "node scripts/build-static.js"
+    "start": "node server.js"
   },
   "dependencies": {
-    "@mercuryworkshop/epoxy-transport": "3.0.2",
-    "@mercuryworkshop/libcurl-transport": "2.0.6",
-    "@mercuryworkshop/scramjet": "2.1.0",
-    "@mercuryworkshop/scramjet-controller": "0.1.0",
-    "@mercuryworkshop/wisp-js": "0.5.3"
+    "@mercuryworkshop/epoxy-transport": "latest",
+    "@mercuryworkshop/libcurl-transport": "latest",
+    "@mercuryworkshop/scramjet": "latest",
+    "@mercuryworkshop/scramjet-controller": "latest",
+    "@mercuryworkshop/scramjet-utils": "latest",
+    "@mercuryworkshop/wisp-js": "latest",
+    "express": "latest",
+    "playwright-core": "^1.66.0"
   }
 }

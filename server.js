@@ -1,151 +1,251 @@
-// Bunni server: one Node process that serves Bunni's files AND the proxy's Wisp endpoint.
-//
-//   http(s)://your-site/          -> Bunni (index.html, css/, js/, fonts/ ...)
-//   http(s)://your-site/sj/...    -> pinned proxy files copied from node_modules (scripts/copy-vendor.js)
-//   http(s)://your-site/sw.js     -> the proxy's service worker
-//   ws(s)://your-site/wisp/       -> Wisp server (the browser's libcurl/epoxy transport talks to this)
-//
-// The browser does the TLS itself (libcurl / epoxy run inside the page), so this server only
-// relays encrypted TCP bytes; it never sees page contents, cookies or passwords.
-//
-// Settings (environment variables, all optional):
-//   PORT=8080                 port to listen on (hosts like Render/Railway/Fly set this for you)
-//   HOST=0.0.0.0              address to listen on
-//   ALLOWED_ORIGINS=          extra comma-separated origins allowed to open /wisp/
-//                             (your own site's origin is always allowed)
-//   TRUST_PROXY=1             set this when you run behind a host's proxy (Render, Railway, Fly,
-//                             Cloudflare...) so per-visitor limits use the real visitor address
-//   MAX_WS_PER_IP=12          open /wisp/ connections allowed per visitor address
-//   BLOCKED_HOSTS=            extra comma-separated hostnames the proxy must refuse (and subdomains)
-//   WISP_LOG=WARN             DEBUG | INFO | WARN | ERROR | NONE (INFO logs every visitor IP)
+/*
+  KOVA — chromium-shell proxy, v2.1
+  Server: Scramjet v3 interception proxy
+    - Transport: Epoxy (primary, TLS-in-WASM) with automatic libcurl failover
+    - Wisp server for TCP-over-WebSocket tunneling
+    - bunniTok API: login-free TikTok feed, comments, video search, profile
+      search + profile posts, LIVE streams. All CORS-free via server relay.
+    - /api/dl: generic byte relay for the Files app.
+
+  tikwm notes (verified live 2026-12-13):
+    - feed/list, user/search, comment/list work everywhere (comments need
+      ?url=<full tiktok video url>, NOT ?video_id=)
+    - feed/search & user/posts are Cloudflare-gated from datacenter IPs but
+      work from residential IPs (your PC). Server retries once, then falls
+      back to the always-available endpoints.
+    - tikwm has NO live endpoints — TikTok LIVE is proxied via the client
+      (tiktok.com/live routed through scramjet), which is the only reliable
+      no-login path anyway.
+*/
 
 import http from "node:http";
-import fs from "node:fs";
-import path from "node:path";
+import express from "express";
+import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { server as wisp, logging } from "@mercuryworkshop/wisp-js/server";
+import { server as wisp } from "@mercuryworkshop/wisp-js/server";
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url));
-const PORT = +(process.env.PORT || 8080);
-const HOST = process.env.HOST || "0.0.0.0";
-const TRUST_PROXY = process.env.TRUST_PROXY === "1";
-const MAX_WS_PER_IP = +(process.env.MAX_WS_PER_IP || 12);
-const EXTRA_ORIGINS = (process.env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
-const BLOCKED = (process.env.BLOCKED_HOSTS || "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean);
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const PORT = process.env.PORT || 3030;
 
-/* ---------------- Wisp (the proxy's network relay) ---------------- */
-logging.set_level(logging[(process.env.WISP_LOG || "WARN").toUpperCase()] ?? logging.WARN);
-Object.assign(wisp.options, {
-  allow_udp_streams: false,          // web pages only need TCP
-  allow_private_ips: false,          // never reach 10.x / 192.168.x / cloud metadata etc.
-  allow_loopback_ips: false,         // never reach this machine itself
-  allow_direct_ip: true,
-  port_whitelist: [80, 443, 8080, 8443], // web ports only: blocks SMTP spam, SSH scanning and so on
-  stream_limit_total: 200,           // streams per visitor connection
-  parse_real_ip: false, // done in visitorIp() below
-  hostname_blacklist: BLOCKED.length
-    ? BLOCKED.map((h) => new RegExp("(^|\\.)" + h.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$", "i"))
-    : null,
-});
+const app = express();
 
-/* ---------------- static files ---------------- */
-const MIME = {
-  ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8", ".json": "application/json; charset=utf-8", ".svg": "image/svg+xml",
-  ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp",
-  ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".wasm": "application/wasm",
-  ".txt": "text/plain; charset=utf-8", ".xml": "application/xml",
-};
-// Only these files/folders are public. server.js, package.json, node_modules, supabase/ ... are not served.
-const PUBLIC_FILES = new Set(["/index.html", "/chat.html", "/favicon.svg", "/robots.txt", "/sw.js"]);
-const PUBLIC_DIRS = ["/css/", "/js/", "/fonts/", "/sj/", "/img/", "/images/", "/assets/"];
+/* ---------------- static: scramjet + controller + transports + utils ---------------- */
+app.get("/scramjet/scramjet.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet/dist/scramjet.js")));
+app.get("/scramjet/scramjet.wasm", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet/dist/scramjet.wasm")));
+app.get("/controller/controller.api.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet-controller/dist/controller.api.js")));
+app.get("/controller/controller.inject.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet-controller/dist/controller.inject.js")));
+app.get("/controller/controller.sw.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet-controller/dist/controller.sw.js")));
+app.get("/epoxy/index.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/epoxy-transport/dist/index.js")));
+app.get("/libcurl/index.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/libcurl-transport/dist/index.js")));
+app.get("/utils/scramjet-utils.js", (_req, res) => res.sendFile(join(__dirname, "node_modules/@mercuryworkshop/scramjet-utils/dist/scramjet-utils.js")));
+app.use("/", express.static(join(__dirname, "public")));
 
-function isPublic(p) {
-  return PUBLIC_FILES.has(p) || PUBLIC_DIRS.some((d) => p.startsWith(d));
+/* ---------------- tikwm helpers ---------------- */
+const TIKWM_UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
+
+// tikwm rate limit is 1 req/sec — serialize all upstream calls through one queue
+let tikwmQueue = Promise.resolve();
+function tikwm(path, { retries = 1 } = {}) {
+  const run = async () => {
+    let lastErr;
+    for (let attempt = 0; attempt <= retries; attempt++) {
+      try {
+        const r = await fetch(`https://www.tikwm.com/api${path}`, {
+          headers: { "user-agent": TIKWM_UA, accept: "application/json" },
+        });
+        if (!r.ok) throw new Error(`tikwm http ${r.status}`);
+        const j = await r.json();
+        if (j.code !== 0) throw new Error(j.msg || "tikwm error");
+        return j;
+      } catch (e) {
+        lastErr = e;
+        if (attempt < retries) await new Promise((r) => setTimeout(r, 1100));
+      }
+    }
+    throw lastErr;
+  };
+  const next = tikwmQueue.then(run, run);
+  tikwmQueue = next.catch(() => {});
+  return next;
 }
 
-function send(res, status, body, headers = {}) {
-  res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8", ...headers });
-  res.end(body);
+const looksLikeCloudflareHtml = (s) => typeof s === "string" && s.includes("challenges.cloudflare.com");
+
+function mapVideo(v) {
+  const play = v.play || v.wmplay || "";
+  return {
+    id: v.video_id || v.id,
+    title: v.title || "",
+    video: play.includes("mime_type=audio_mpeg") ? null : play,
+    cover: v.cover || v.origin_cover,
+    duration: v.duration,
+    likes: v.digg_count,
+    plays: v.play_count,
+    comments: v.comment_count,
+    user: v.author ? { name: v.author.nickname, handle: v.author.unique_id, avatar: v.author.avatar } : null,
+  };
 }
 
-const server = http.createServer((req, res) => {
-  if (req.method !== "GET" && req.method !== "HEAD") return send(res, 405, "Method not allowed");
-  let p;
-  try { p = decodeURIComponent(new URL(req.url, "http://x").pathname); } catch { return send(res, 400, "Bad request"); }
-  if (p === "/") p = "/index.html";
-  if (p === "/healthz") return send(res, 200, "ok");
-  if (p.includes("\0") || p.includes("..") || !isPublic(p)) return send(res, 404, "Not found");
+let feedCache = { data: null, ts: 0 };
 
-  const file = path.join(ROOT, p);
-  fs.stat(file, (err, st) => {
-    if (err || !st.isFile()) return send(res, 404, "Not found");
-    const ext = path.extname(file).toLowerCase();
-    const headers = {
-      "Content-Type": MIME[ext] || "application/octet-stream",
-      "Content-Length": st.size,
-      "X-Content-Type-Options": "nosniff",
-      "Referrer-Policy": "strict-origin-when-cross-origin",
-      // pinned, versioned proxy files can be cached; everything else revalidates so updates show up
-      "Cache-Control": p.startsWith("/sj/") ? "public, max-age=86400" : "no-cache",
-    };
-    if (p === "/sw.js") headers["Service-Worker-Allowed"] = "/";
-    res.writeHead(200, headers);
-    if (req.method === "HEAD") return res.end();
-    fs.createReadStream(file).pipe(res);
-  });
-});
-
-/* ---------------- WebSocket upgrade: /wisp/ only ---------------- */
-const openPerIp = new Map();
-
-function visitorIp(req) {
-  if (TRUST_PROXY) {
-    // Fly sets FLY_APP_NAME itself; only there is Fly-Client-IP written by the host (elsewhere it could be faked)
-    const fly = process.env.FLY_APP_NAME && req.headers["fly-client-ip"];
-    if (fly) return String(fly).trim();
-    const xff = req.headers["x-forwarded-for"];
-    // the LAST entry is the one added by the host's own proxy; earlier ones can be faked by the client
-    if (xff) return String(xff).split(",").pop().trim();
+/* ---------------- feed (for you) ---------------- */
+app.get("/api/tiktok/feed", async (req, res) => {
+  const count = Math.min(parseInt(req.query.count) || 20, 50);
+  const refresh = req.query.refresh === "1";
+  if (!refresh && feedCache.data && Date.now() - feedCache.ts < 5 * 60 * 1000) {
+    return res.json({ source: "cache", videos: feedCache.data });
   }
-  return req.socket.remoteAddress || "";
-}
-
-function originAllowed(req) {
-  const origin = req.headers.origin;
-  if (!origin) return false; // browsers always send Origin on WebSocket; scripts/bots often don't
-  if (EXTRA_ORIGINS.includes(origin)) return true;
   try {
-    const host = req.headers["x-forwarded-host"] && TRUST_PROXY ? req.headers["x-forwarded-host"] : req.headers.host;
-    return new URL(origin).host === host;
-  } catch { return false; }
-}
-
-server.on("upgrade", (req, socket, head) => {
-  let p = "";
-  try { p = new URL(req.url, "http://x").pathname; } catch {}
-  if (p !== "/wisp/") return socket.destroy();
-  if (!originAllowed(req)) {
-    socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
-    return;
+    const j = await tikwm(`/feed/list?region=US&count=${count}`);
+    const playable = (j.data || []).filter((v) => v.play || v.wmplay).map(mapVideo).filter((v) => v.video);
+    feedCache = { data: playable, ts: Date.now() };
+    res.json({ source: "live", videos: playable });
+  } catch (e) {
+    if (feedCache.data) return res.json({ source: "cache", videos: feedCache.data });
+    res.status(502).json({ error: "tiktok feed unavailable", detail: String(e.message || e) });
   }
-  const ip = visitorIp(req);
-  const n = openPerIp.get(ip) || 0;
-  if (n >= MAX_WS_PER_IP) {
-    socket.end("HTTP/1.1 429 Too Many Requests\r\nConnection: close\r\n\r\n");
-    return;
-  }
-  openPerIp.set(ip, n + 1);
-  socket.once("close", () => {
-    const m = (openPerIp.get(ip) || 1) - 1;
-    if (m <= 0) openPerIp.delete(ip); else openPerIp.set(ip, m);
-  });
-  wisp.routeRequest(req, socket, head);
 });
 
-server.listen(PORT, HOST, () => {
-  if (!fs.existsSync(path.join(ROOT, "sj", "scramjet.js"))) {
-    console.warn("bunni: sj/ is missing. Run  npm install  (it copies the proxy files) before starting.");
+/* ---------------- video search (feed/search) ---------------- */
+app.get("/api/tiktok/search", async (req, res) => {
+  const q = String(req.query.q || "").trim();
+  const count = Math.min(parseInt(req.query.count) || 20, 50);
+  const cursor = String(parseInt(req.query.cursor) || 0);
+  if (!q) return res.status(400).json({ error: "missing q" });
+  try {
+    const j = await tikwm(`/feed/search?keywords=${encodeURIComponent(q)}&count=${count}&cursor=${cursor}`, { retries: 2 });
+    const videos = (j.data || []).filter((v) => v.play || v.wmplay).map(mapVideo).filter((v) => v.video);
+    const hasMore = !!(j.data?.cursor || (j.data && j.data.length === count));
+    res.json({ videos, cursor: j.data?.cursor ?? null, hasMore });
+  } catch (e) {
+    res.status(502).json({ error: "search unavailable right now", detail: String(e.message || e) });
   }
-  console.log(`bunni: http://localhost:${PORT}/  (Wisp at ws://localhost:${PORT}/wisp/)`);
+});
+
+/* ---------------- comments — FIXED: tikwm needs ?url= full video url, not video_id ---------------- */
+app.get("/api/tiktok/comments", async (req, res) => {
+  const raw = req.query.url || req.query.video_id;
+  if (!raw) return res.status(400).json({ error: "missing url or video_id" });
+  // normalize: bare id -> canonical tiktok url
+  const url = /^https?:\/\//i.test(raw)
+    ? raw
+    : `https://www.tiktok.com/@i/video/${String(raw).replace(/[^0-9]/g, "")}`;
+  try {
+    const j = await tikwm(`/comment/list?url=${encodeURIComponent(url)}&count=30`, { retries: 1 });
+    const comments = (j.data?.comments || []).map((c) => ({
+      user: c.user?.nickname || c.user?.unique_id,
+      handle: c.user?.unique_id,
+      text: c.text,
+      likes: c.digg_count,
+    }));
+    res.json({ comments });
+  } catch (e) {
+    res.status(502).json({ error: "comments unavailable", detail: String(e.message || e) });
+  }
+});
+
+/* ---------------- profile search (user/search) — always available ---------------- */
+app.get("/api/tiktok/users", async (req, res) => {
+  const q = String(req.query.q || "").trim();
+  const page = Math.max(parseInt(req.query.page) || 1, 1);
+  if (!q) return res.status(400).json({ error: "missing q" });
+  try {
+    const j = await tikwm(`/user/search?keywords=${encodeURIComponent(q)}&count=10&page=${page}`);
+    const users = (j.data?.user_list || []).map(({ user, stats }) => ({
+      id: user.id,
+      handle: user.uniqueId,
+      name: user.nickname,
+      avatar: user.avatarThumb || user.avatarLarger,
+      verified: !!user.verified,
+      followers: stats?.followerCount || 0,
+      hearts: stats?.heartCount || 0,
+      videos: stats?.videoCount || 0,
+    }));
+    res.json({ users });
+  } catch (e) {
+    res.status(502).json({ error: "profile search unavailable", detail: String(e.message || e) });
+  }
+});
+
+/* ---------------- profile page: user info + posts (datacenter IPs may 403; retries + graceful) ---------------- */
+app.get("/api/tiktok/profile", async (req, res) => {
+  const handle = String(req.query.handle || "").trim().replace(/^@/, "");
+  if (!handle) return res.status(400).json({ error: "missing handle" });
+  const count = Math.min(parseInt(req.query.count) || 20, 35);
+  try {
+    const posts = await tikwm(`/user/posts?unique_id=${encodeURIComponent(handle)}&count=${count}&cursor=0`, { retries: 2 });
+    const videos = (posts.data?.videos || []).filter((v) => v.play || v.wmplay).map(mapVideo).filter((v) => v.video);
+    const au = posts.data?.videos?.[0]?.author || null;
+    res.json({
+      profile: au ? { name: au.nickname, handle: au.unique_id, avatar: au.avatar } : { handle, name: "@" + handle, avatar: null },
+      videos,
+      cursor: posts.data?.cursor ?? null,
+      hasMore: !!posts.data?.hasMore,
+      partial: false,
+    });
+  } catch (e) {
+    // graceful: show profile shell with a "open full profile on TikTok (proxied)" path
+    res.json({
+      profile: { handle, name: "@" + handle, avatar: null },
+      videos: [],
+      cursor: null,
+      hasMore: false,
+      partial: true,
+      reason: String(e.message || e),
+    });
+  }
+});
+
+/* ---------------- boot info ---------------- */
+app.get("/api/status", (_req, res) => {
+  res.json({
+    name: "kova",
+    tagline: "chromium shell, full rework",
+    proxy: { engine: "Scramjet v3", transport: "Epoxy", backup: "libcurl" },
+    wisp: `/wisp/`,
+    apps: { games: "https://gn-math.dev/games.html" },
+  });
+});
+app.get("/wisp/", (_req, res) => res.status(426).send("Upgrade Required: wisp endpoint expects WebSocket"));
+
+/* ---------------- generic download relay ---------------- */
+const ALLOWED_DL_PROTOCOLS = new Set(["http:", "https:"]);
+app.get("/api/dl", async (req, res) => {
+  const raw = req.query.u;
+  if (!raw) return res.status(400).send("missing u");
+  let target;
+  try { target = new URL(raw); } catch { return res.status(400).send("bad url"); }
+  if (!ALLOWED_DL_PROTOCOLS.has(target.protocol)) return res.status(400).send("unsupported protocol");
+  try {
+    const upstream = await fetch(target.href, { headers: { "user-agent": TIKWM_UA } });
+    if (!upstream.ok || !upstream.body) return res.status(502).send(`upstream ${upstream.status}`);
+    res.setHeader("content-type", upstream.headers.get("content-type") || "application/octet-stream");
+    const len = upstream.headers.get("content-length");
+    if (len) res.setHeader("content-length", len);
+    const { Readable } = await import("node:stream");
+    Readable.fromWeb(upstream.body).pipe(res);
+  } catch (e) {
+    res.status(502).send("relay failed: " + String(e.message || e));
+  }
+});
+
+/* ---------------- wisp over http upgrade ---------------- */
+const server = http.createServer(app);
+server.on("upgrade", (req, socket, head) => {
+  if (req.url.startsWith("/wisp/")) {
+    wisp.routeRequest(req, socket, head);
+  } else {
+    socket.destroy();
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`
+  ██╗  ██╗ ██████╗ ██╗   ██╗ █████╗    Kova v2.1
+  ██║ ██╔╝██╔═══██╗██║   ██║██╔══██╗  ------------------------------------
+  █████╔╝ ██║   ██║██║   ██║███████║  proxy  : scramjet v3 + epoxy
+  ██╔═██╗ ██║   ██║╚╗ ██╔╝██╔══██║  backup : libcurl transport
+  ██║  ██╗╚██████╔╝ ╚████╔╝ ██║  ██║  wisp   : ws://localhost:${PORT}/wisp/
+  ╚═╝  ╚═╝╚═════╝   ╚═══╝  ╚═╝  ╚═╝  server : http://localhost:${PORT}
+  `);
 });

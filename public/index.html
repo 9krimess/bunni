@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Kova</title>
+<link rel="icon" href="/assets/kova-mark.png">
+<link rel="stylesheet" href="/css/kova.css">
+</head>
+<body>
+
+<!-- ================= BOOT SCREEN ================= -->
+<div id="boot">
+  <img class="boot-logo" src="/assets/kova-mark.png" alt="">
+  <img class="boot-title" src="/assets/kova-wordmark.png" alt="Kova">
+  <div class="dots"></div>
+  <div id="bootlog"></div>
+  <div id="bootbar"><i></i></div>
+</div>
+
+<!-- ================= BROWSER CHROME (chromium shell) ================= -->
+<div id="kv-app">
+  <div id="tabstrip-row">
+    <div id="tabstrip"></div>
+    <button id="kv-new" title="New tab (Ctrl+T)">＋</button>
+  </div>
+  <div id="toolbar">
+    <button id="kv-back" class="kv-nav" title="Back">←</button>
+    <button id="kv-fwd" class="kv-nav" title="Forward">→</button>
+    <button id="kv-reload" class="kv-nav" title="Reload">⟳</button>
+    <button id="kv-home" class="kv-nav" title="New tab page">⌂</button>
+    <div id="omnibox-wrap">
+      <span id="omni-lock" title="Proxied through kova">Ⓚ</span>
+      <input id="omnibox" placeholder="Search or enter address — proxied through kova" autocomplete="off" spellcheck="false">
+    </div>
+    <button id="kv-save" title="Save this page to Kova Files" style="display:none">⬇</button>
+    <button id="kv-settings" class="kv-nav" title="Settings">⚙</button>
+    <img class="kv-brand" src="/assets/kova-mark.png" alt="kova">
+  </div>
+  <div id="kv-content"></div>
+</div>
+
+<div id="toast"></div>
+
+<!-- scramjet core + controller + transports + utils (real mercuryworkshop builds) -->
+<script src="/scramjet/scramjet.js"></script>
+<script src="/controller/controller.api.js"></script>
+<script src="/utils/scramjet-utils.js"></script>
+<script src="/epoxy/index.js"></script>
+<script src="/libcurl/index.js"></script>
+
+<!-- kova modules -->
+<script src="/js/db.js"></script>
+<script src="/js/settings.js"></script>
+<script src="/js/bunnitok.js"></script>
+<script src="/js/devtools.js"></script>
+<script src="/js/files.js"></script>
+<script src="/js/camera.js"></script>
+<script src="/js/misc_apps.js"></script>
+<script src="/js/browser.js"></script>
+<script src="/js/boot.js"></script>
+<script>
+// create the 8 dot spans first — boot.js positions them into a ring
+(function(){
+  const d = document.querySelector('.dots');
+  for (let i = 0; i < 8; i++) { const s = document.createElement('span'); d.appendChild(s); }
+  runBoot();
+})();
+</script>
+</body>
+</html>
