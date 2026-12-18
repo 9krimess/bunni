@@ -2,70 +2,656 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kova</title>
-<link rel="icon" href="/assets/kova-mark.png">
-<link rel="stylesheet" href="/css/kova.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0c0b11;
+    --panel: #15131d;
+    --panel2: #201d2a;
+    --border: #302b3c;
+    --text: #f6f3ff;
+    --muted: #a29bad;
+    --accent: #b397ff;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px system-ui, sans-serif;
+  }
+
+  button, input { font: inherit; }
+  button { color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .app { display: flex; height: 100%; }
+
+  .sidebar {
+    width: 230px;
+    flex: 0 0 230px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 12px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+  }
+
+  .brand {
+    padding: 4px 10px 10px;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  .brand span { color: var(--accent); }
+
+  .tabs { display: flex; flex-direction: column; gap: 5px; overflow: auto; }
+
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+  }
+  .tab.active { background: var(--panel2); border-color: var(--border); }
+  .tab-select {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    border: 0;
+    padding: 10px;
+    background: transparent;
+  }
+  .tab-close {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 18px;
+    padding: 5px 10px;
+  }
+
+  .side-button, .icon-button {
+    border: 1px solid var(--border);
+    background: var(--panel2);
+    border-radius: 10px;
+    padding: 10px;
+  }
+  .side-button:hover, .icon-button:hover { border-color: var(--accent); }
+  .bottom { margin-top: auto; }
+
+  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .toolbar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .icon-button { min-width: 40px; }
+  .address {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--text);
+    padding: 10px 13px;
+  }
+  .viewport { flex: 1; min-height: 0; position: relative; }
+  .page-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #fff;
+  }
+  .hidden { display: none !important; }
+
+  .frame-status {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--muted);
+    z-index: 2;
+  }
+  .frame-status p { margin: 6px 0; }
+  .frame-status .small { font-size: 12px; }
+
+  .home {
+    height: 100%;
+    overflow: auto;
+    padding: 7vh 24px 60px;
+    background:
+      radial-gradient(ellipse at 50% 0%, #29203d 0%, transparent 52%),
+      var(--bg);
+  }
+  .home-inner { max-width: 740px; margin: auto; }
+  .hero { text-align: center; margin-bottom: 38px; }
+  .hero h1 {
+    margin: 0 0 7px;
+    font-size: clamp(48px, 8vw, 76px);
+    letter-spacing: -5px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); margin: 0 0 30px; }
+
+  .search-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 8px 5px 17px;
+    border: 1px solid #514660;
+    border-radius: 16px;
+    background: #1b1823;
+  }
+  .search-wrap img { width: 21px; height: 21px; }
+  .search-wrap input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: var(--text);
+    padding: 14px 0;
+  }
+  .search-wrap button {
+    border: 0;
+    border-radius: 11px;
+    padding: 11px 15px;
+    background: var(--accent);
+    color: #171020;
+    font-weight: 700;
+  }
+  h2 { font-size: 15px; margin: 32px 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; }
+  .card {
+    min-height: 103px;
+    padding: 12px 7px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #191620;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .card:hover { border-color: var(--accent); background: #211c2b; }
+  .card img, .card .symbol {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    object-fit: contain;
+  }
+  .symbol {
+    display: grid;
+    place-items: center;
+    background: #30293e;
+    color: var(--accent);
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .hint { margin-top: 14px; color: var(--muted); font-size: 12px; }
+
+  .horizontal { flex-direction: column; }
+  .horizontal .sidebar {
+    width: auto;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .horizontal .brand { padding: 0 10px; }
+  .horizontal .tabs { flex: 1; flex-direction: row; }
+  .horizontal .tab { min-width: 150px; max-width: 200px; }
+  .horizontal .bottom { margin: 0; }
+  .horizontal .main { min-height: 0; }
+
+  @media (max-width: 650px) {
+    .sidebar { width: 145px; flex-basis: 145px; }
+    .brand { font-size: 20px; }
+    .toolbar { gap: 4px; padding: 8px; }
+    .icon-button { min-width: 32px; padding: 8px 5px; }
+    .home { padding: 40px 14px; }
+    .horizontal .brand { display: none; }
+    .horizontal .tab { min-width: 110px; }
+  }
+</style>
 </head>
 <body>
+<div class="app" id="app">
+  <aside class="sidebar">
+    <div class="brand">ko<span>v</span>a.</div>
+    <div class="tabs" id="tabs"></div>
+    <button class="side-button" id="newTab">＋ New tab</button>
+    <button class="side-button bottom" id="layout">⇄ Switch tab layout</button>
+  </aside>
 
-<!-- ================= BOOT SCREEN ================= -->
-<div id="boot">
-  <img class="boot-logo" src="/assets/kova-mark.png" alt="">
-  <img class="boot-title" src="/assets/kova-wordmark.png" alt="Kova">
-  <div class="dots"></div>
-  <div id="bootlog"></div>
-  <div id="bootbar"><i></i></div>
-</div>
-
-<!-- ================= BROWSER CHROME (chromium shell) ================= -->
-<div id="kv-app">
-  <div id="tabstrip-row">
-    <div id="tabstrip"></div>
-    <button id="kv-new" title="New tab (Ctrl+T)">＋</button>
-  </div>
-  <div id="toolbar">
-    <button id="kv-back" class="kv-nav" title="Back">←</button>
-    <button id="kv-fwd" class="kv-nav" title="Forward">→</button>
-    <button id="kv-reload" class="kv-nav" title="Reload">⟳</button>
-    <button id="kv-home" class="kv-nav" title="New tab page">⌂</button>
-    <div id="omnibox-wrap">
-      <span id="omni-lock" title="Proxied through kova">Ⓚ</span>
-      <input id="omnibox" placeholder="Search or enter address — proxied through kova" autocomplete="off" spellcheck="false">
+  <main class="main">
+    <div class="toolbar">
+      <button class="icon-button" id="back" aria-label="Back">←</button>
+      <button class="icon-button" id="forward" aria-label="Forward">→</button>
+      <button class="icon-button" id="reload" aria-label="Reload">↻</button>
+      <button class="icon-button" id="homeButton" aria-label="New tab page">⌂</button>
+      <input class="address" id="address" placeholder="Search Google or enter a URL">
     </div>
-    <button id="kv-save" title="Save this page to Kova Files" style="display:none">⬇</button>
-    <button id="kv-settings" class="kv-nav" title="Settings">⚙</button>
-    <img class="kv-brand" src="/assets/kova-mark.png" alt="kova">
-  </div>
-  <div id="kv-content"></div>
+
+    <div class="viewport">
+      <section class="home" id="home">
+        <div class="home-inner">
+          <div class="hero">
+            <h1>ko<span>v</span>a.</h1>
+            <p>your corner of the internet</p>
+            <form class="search-wrap" id="searchForm">
+              <img src="https://www.google.com/favicon.ico" alt="Google">
+              <input id="search" autocomplete="off" aria-label="Search Google or enter a URL">
+              <button type="submit">Go ↗</button>
+            </form>
+          </div>
+
+          <h2>Shortcuts</h2>
+          <div class="grid" id="shortcuts"></div>
+          <div class="hint">Right-click a shortcut to remove it.</div>
+
+          <h2>Kova apps</h2>
+          <div class="grid" id="apps"></div>
+        </div>
+      </section>
+      <div id="frames"></div>
+      <div id="frame-status" class="frame-status hidden">
+        <div>
+          <p>This page didn't load in the frame.</p>
+          <p class="small">The external proxy client or target site may be blocked, offline, or restricting frames.</p>
+        </div>
+      </div>
+    </div>
+  </main>
 </div>
 
-<div id="toast"></div>
-
-<!-- scramjet core + controller + transports + utils (real mercuryworkshop builds) -->
-<script src="/scramjet/scramjet.js"></script>
-<script src="/controller/controller.api.js"></script>
-<script src="/utils/scramjet-utils.js"></script>
-<script src="/epoxy/index.js"></script>
-<script src="/libcurl/index.js"></script>
-
-<!-- kova modules -->
-<script src="/js/db.js"></script>
-<script src="/js/settings.js"></script>
-<script src="/js/bunnitok.js"></script>
-<script src="/js/devtools.js"></script>
-<script src="/js/files.js"></script>
-<script src="/js/camera.js"></script>
-<script src="/js/misc_apps.js"></script>
-<script src="/js/browser.js"></script>
-<script src="/js/boot.js"></script>
 <script>
-// create the 8 dot spans first — boot.js positions them into a ring
-(function(){
-  const d = document.querySelector('.dots');
-  for (let i = 0; i < 8; i++) { const s = document.createElement('span'); d.appendChild(s); }
-  runBoot();
+(() => {
+  "use strict";
+
+  // Third-party proxy client used to load encoded target URLs inside a tab iframe.
+  const PROXY_CLIENT =
+    "https://cdn.jsdelivr.net/gh/zaka13alt/assets2026@main/p.xml";
+
+  const placeholders = [
+    "kova on top",
+    "check out https://kova.page/almondjosh",
+    "prolly number one pr0xy",
+    "tuffity tuff"
+  ];
+
+  const defaultShortcuts = [
+    { name: "TikTok", url: "https://tiktok.com" },
+    { name: "Reddit", url: "https://reddit.com" },
+    { name: "YouTube", url: "https://youtube.com" }
+  ];
+
+  const apps = [
+    { name: "Kova Movies", url: "https://kovamovies.shipstatic.com/" },
+    { name: "Kova Games", url: "https://neutral-loop-g77vzc4.shipstatic.com/" },
+    { name: "bunniTok", url: "https://drifting-lab-28e9v3p.shipstatic.com/" },
+    { name: "Music", url: "https://ytify.pp.ua/" },
+    { name: "AI", url: "https://notrack.ai/" },
+    { name: "Chat", symbol: "💬", pending: true }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const app = $("app");
+  const tabsEl = $("tabs");
+  const framesEl = $("frames");
+  const statusEl = $("frame-status");
+  const home = $("home");
+  const address = $("address");
+  const search = $("search");
+
+  let tabs = [];
+  let activeId = null;
+  let nextId = 1;
+  let shortcuts;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem("kova-shortcuts"));
+    shortcuts = Array.isArray(saved) ? saved : defaultShortcuts.slice();
+  } catch (_) {
+    shortcuts = defaultShortcuts.slice();
+  }
+
+  try {
+    if (localStorage.getItem("kova-layout") === "horizontal") {
+      app.classList.add("horizontal");
+    }
+  } catch (_) {}
+
+  function saveShortcuts() {
+    try { localStorage.setItem("kova-shortcuts", JSON.stringify(shortcuts)); }
+    catch (_) {}
+  }
+
+  function encode(value) {
+    const key = [122, 107, 51, 57, 49, 51, 120, 111, 114];
+    return Array.from(new TextEncoder().encode(value), (byte, index) =>
+      (byte ^ key[index % key.length]).toString(16).padStart(2, "0")
+    ).join("");
+  }
+
+  function resolveInput(value) {
+    const input = value.trim();
+    if (!input) return null;
+
+    if (/^https?:\/\//i.test(input)) {
+      try {
+        const url = new URL(input);
+        return url.href;
+      } catch (_) { return null; }
+    }
+
+    if (/^(localhost|[\w-]+(\.[\w-]+)+)(:\d+)?(\/.*)?$/i.test(input)) {
+      try { return new URL("https://" + input).href; }
+      catch (_) { return null; }
+    }
+
+    return "https://www.google.com/search?q=" + encodeURIComponent(input);
+  }
+
+  function iconFor(url) {
+    try {
+      return "https://www.google.com/s2/favicons?sz=64&domain=" +
+        encodeURIComponent(new URL(url).hostname);
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function current() {
+    return tabs.find(tab => tab.id === activeId);
+  }
+
+  function createTab() {
+    const tab = { id: nextId++, url: "", title: "New tab", frame: null };
+    tabs.push(tab);
+    activeId = tab.id;
+    renderTabs();
+    showActive();
+  }
+
+  function closeTab(id) {
+    const index = tabs.findIndex(tab => tab.id === id);
+    if (index < 0) return;
+    const wasActive = id === activeId;
+    tabs[index].frame?.remove();
+    tabs.splice(index, 1);
+
+    if (!tabs.length) {
+      createTab();
+      return;
+    }
+
+    if (wasActive) activeId = tabs[Math.min(index, tabs.length - 1)].id;
+    renderTabs();
+    showActive();
+  }
+
+  function renderTabs() {
+    tabsEl.replaceChildren();
+    for (const tab of tabs) {
+      const row = document.createElement("div");
+      row.className = "tab" + (tab.id === activeId ? " active" : "");
+
+      const select = document.createElement("button");
+      select.className = "tab-select";
+      select.textContent = tab.title;
+      select.title = tab.url || "New tab";
+      select.onclick = () => {
+        activeId = tab.id;
+        renderTabs();
+        showActive();
+      };
+
+      const close = document.createElement("button");
+      close.className = "tab-close";
+      close.textContent = "×";
+      close.setAttribute("aria-label", "Close tab");
+      close.onclick = () => closeTab(tab.id);
+
+      row.append(select, close);
+      tabsEl.append(row);
+    }
+  }
+
+  function showActive() {
+    const tab = current();
+    if (!tab) return;
+    home.classList.toggle("hidden", Boolean(tab.url));
+    if (statusEl) statusEl.classList.add("hidden");
+    for (const item of tabs) {
+      if (item.frame) item.frame.classList.toggle("hidden", item.id !== activeId);
+    }
+    address.value = tab.url;
+  }
+
+  function navigate(value) {
+    const url = resolveInput(value);
+    if (!url) return;
+
+    const tab = current();
+    if (!tab) return;
+
+    if (!tab.frame) {
+      tab.frame = document.createElement("iframe");
+      tab.frame.className = "page-frame";
+      tab.frame.title = "Kova proxy";
+      tab.frame.allow = "fullscreen; autoplay; clipboard-read; clipboard-write";
+      framesEl.append(tab.frame);
+    }
+
+    let loaded = false;
+    if (statusEl) statusEl.classList.add("hidden");
+
+    tab.frame.onload = () => {
+      loaded = true;
+      if (statusEl) statusEl.classList.add("hidden");
+    };
+
+    setTimeout(() => {
+      if (!loaded && tab.id === activeId && statusEl) {
+        statusEl.classList.remove("hidden");
+      }
+    }, 5000);
+
+    tab.url = url;
+    try {
+      tab.title = new URL(url).hostname.replace(/^www\./, "");
+    } catch (_) {
+      tab.title = "Page";
+    }
+
+    tab.frame.src = PROXY_CLIENT + "#" + encode(url);
+    renderTabs();
+    showActive();
+  }
+
+  function goHome() {
+    const tab = current();
+    if (!tab) return;
+    tab.frame?.remove();
+    tab.frame = null;
+    tab.url = "";
+    tab.title = "New tab";
+    if (statusEl) statusEl.classList.add("hidden");
+    renderTabs();
+    showActive();
+    search.focus();
+  }
+
+  function card(item, onClick) {
+    const button = document.createElement("button");
+    button.className = "card";
+    button.type = "button";
+
+    if (item.symbol) {
+      const symbol = document.createElement("span");
+      symbol.className = "symbol";
+      symbol.textContent = item.symbol;
+      button.append(symbol);
+    } else {
+      const icon = document.createElement("img");
+      icon.src = iconFor(item.url);
+      icon.alt = "";
+      icon.referrerPolicy = "no-referrer";
+      button.append(icon);
+    }
+
+    const label = document.createElement("span");
+    label.textContent = item.name;
+    button.append(label);
+    button.onclick = onClick;
+    return button;
+  }
+
+  function renderShortcuts() {
+    const container = $("shortcuts");
+    container.replaceChildren();
+
+    shortcuts.forEach((item, index) => {
+      if (!item || typeof item.name !== "string" || typeof item.url !== "string") return;
+      const button = card(item, () => navigate(item.url));
+      button.oncontextmenu = event => {
+        event.preventDefault();
+        if (confirm("Remove " + item.name + " from shortcuts?")) {
+          shortcuts.splice(index, 1);
+          saveShortcuts();
+          renderShortcuts();
+        }
+      };
+      container.append(button);
+    });
+
+    container.append(card({ name: "Add shortcut", symbol: "+" }, () => {
+      const name = prompt("Shortcut name:");
+      if (!name?.trim()) return;
+      const input = prompt("Website URL:");
+      if (!input?.trim()) return;
+
+      let url;
+      try {
+        url = new URL(/^https?:\/\//i.test(input.trim())
+          ? input.trim()
+          : "https://" + input.trim());
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error();
+      } catch (_) {
+        alert("Please enter a valid HTTP or HTTPS website.");
+        return;
+      }
+
+      shortcuts.push({ name: name.trim(), url: url.href });
+      saveShortcuts();
+      renderShortcuts();
+    }));
+  }
+
+  function renderApps() {
+    const container = $("apps");
+    container.replaceChildren();
+    for (const item of apps) {
+      container.append(card(item, () => {
+        if (item.pending) {
+          alert("Kova Chat is coming soon!");
+        } else {
+          navigate(item.url);
+        }
+      }));
+    }
+  }
+
+  function sendToProxy(action) {
+    const tab = current();
+    if (!tab?.frame) return;
+    tab.frame.contentWindow.postMessage(
+      { __zk: action },
+      new URL(PROXY_CLIENT).origin
+    );
+  }
+
+  window.addEventListener("message", event => {
+    if (event.origin !== new URL(PROXY_CLIENT).origin) return;
+    if (!event.data || event.data.__zk !== "url") return;
+
+    const tab = tabs.find(item => item.frame?.contentWindow === event.source);
+    if (!tab || typeof event.data.href !== "string") return;
+
+    try {
+      const url = new URL(event.data.href);
+      if (!["http:", "https:"].includes(url.protocol)) return;
+      tab.url = url.href;
+      tab.title = url.hostname.replace(/^www\./, "");
+      renderTabs();
+      if (tab.id === activeId) address.value = tab.url;
+    } catch (_) {}
+  });
+
+  $("searchForm").addEventListener("submit", event => {
+    event.preventDefault();
+    navigate(search.value);
+  });
+
+  address.addEventListener("keydown", event => {
+    if (event.key === "Enter") navigate(address.value);
+  });
+
+  $("newTab").onclick = createTab;
+  $("homeButton").onclick = goHome;
+  $("back").onclick = () => sendToProxy("back");
+  $("forward").onclick = () => sendToProxy("forward");
+  $("reload").onclick = () => sendToProxy("reload");
+
+  $("layout").onclick = () => {
+    app.classList.toggle("horizontal");
+    try {
+      localStorage.setItem(
+        "kova-layout",
+        app.classList.contains("horizontal") ? "horizontal" : "vertical"
+      );
+    } catch (_) {}
+  };
+
+  let placeholderIndex = 0;
+  function updatePlaceholder() {
+    search.placeholder = placeholders[placeholderIndex];
+    placeholderIndex = (placeholderIndex + 1) % placeholders.length;
+  }
+
+  updatePlaceholder();
+  setInterval(updatePlaceholder, 3500);
+  renderShortcuts();
+  renderApps();
+  createTab();
 })();
 </script>
 </body>
