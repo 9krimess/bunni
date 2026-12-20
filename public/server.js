@@ -3,13 +3,20 @@
 // Open http://localhost:3000  (stop any other server using port 3000 first)
 // Key: set NOOK_API_KEY in your environment, or paste it below. This file is never served to the browser.
 const http = require("http"), fs = require("fs"), path = require("path");
-const KEY = process.env.NOOK_API_KEY || "sk-nook-live-fea90ecd3a05911228aafa6b3aacabf58b195bf949113cd78b59f3e81db6d412";
+const KEY = process.env.NOOK_API_KEY || "PASTE_YOUR_NOOK_KEY_HERE";
 const PORT = process.env.PORT || 3000, ROOT = __dirname;
 const types = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".svg": "image/svg+xml", ".webm": "video/webm", ".mp4": "video/mp4", ".wasm": "application/wasm", ".ico": "image/x-icon", ".woff2": "font/woff2", ".swf": "application/x-shockwave-flash" };
+const hits = new Map();
+function limited(ip) { const n = Date.now(), a = (hits.get(ip) || []).filter(x => n - x < 60000); a.push(n); hits.set(ip, a); return a.length > 20; }
+setInterval(() => { const n = Date.now(); for (const [k, v] of hits) if (!v.some(x => n - x < 60000)) hits.delete(k); }, 60000);
 http.createServer(async (req, res) => {
   const u = new URL(req.url, "http://x");
   if (u.pathname.startsWith("/v1/")) {
-    const chunks = []; for await (const c of req) chunks.push(c);
+    const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+    const deny = (code, msg) => { res.writeHead(code, { "Content-Type": "application/json", "X-Sugar-Proxy": "1" }); res.end(JSON.stringify({ error: { message: msg } })); };
+    if (limited(ip)) return deny(429, "Too many requests. Wait a minute and try again.");
+    const chunks = []; let size = 0;
+    for await (const c of req) { size += c.length; if (size > 100000) return deny(413, "Message too large."); chunks.push(c); }
     const auth = req.headers.authorization || (KEY.startsWith("PASTE_") ? "" : "Bearer " + KEY);
     try {
       const up = await fetch("https://nookaiservices.ridgewoodstem.org" + u.pathname + u.search, { method: req.method, headers: { "Content-Type": "application/json", ...(auth ? { Authorization: auth } : {}) }, body: req.method === "POST" ? Buffer.concat(chunks) : undefined });

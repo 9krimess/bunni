@@ -1,8 +1,3 @@
-// Cloudflare Worker: forwards sugar's AI requests to Nook, keeps your key on the server, and allows browser requests (CORS).
-// 1. dash.cloudflare.com > Workers & Pages > Create > Hello World > Deploy, then Edit code and paste this file.
-// 2. Settings > Variables and Secrets > add a Secret named NOOK_API_KEY with your Nook key. Deploy.
-// 3. Copy the worker address and put it in sugar.html as NOOK_PROXY = "https://YOUR-WORKER.workers.dev/v1"
-// Optional: add a plain variable ALLOWED_ORIGIN (like https://yoursite.com) to stop other sites from using it.
 export default {
   async fetch(req, env) {
     const origin = env.ALLOWED_ORIGIN || "*";

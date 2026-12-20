@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sugar</title>
-<meta name="claude:search" content="Sugar is a start page with a blurred winter wallpaper, a dark liquid glass frame around the screen, a black dynamic island at the top that expands on hover, a pixel sugar logo with a light blue wordmark, and a dark glass search bar. Right click for a custom menu and customize the wallpaper blur, brightness and saturation or upload your own. Similar to a browser new tab page.">
 <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABhUlEQVR42u2aMUoDQRSGd0UwnezCEjCVW4lVWg8gWEnA2nIbL5B4Am+QxtJakFSCB/AGlmtlIYGIXVJtilQy/yOzTjLNfn/5mJldPt788/btJAlCnVYa82HTl7rxGXc3KqO910HXMwAAAMAE45nd2fDEiWXFkRN7f/uMZo5sAQAAoNs63IfhXVyeBq3ZH+QyfnVz7zzr9fkhJQMAAAAAACDGKbAPx/+Zr5xYeX4sx1aTsQoHnQxsAQAAABP0/p4PNTwl1Q+oP37l2O+vxb+N0TJHtgAAANBxE1SGp5qXodXdJr70qvqyomesnHvNv76trFdryAAAAAAAANhWCqvy1HJ3Ndaar+JqTXVaWFK/0ayuMhkAAAAAwDHB2dOjMBH5jW02K0NKZN/y2OoTKMNTfQMyAAAAAIA0QeMvimwqqgakMqw2/YA2hqWk5itjTxKaomwBAAAAAI5a3bBSt7SUrK6s73e6dTJY7u7j9mQAAAAAgGAT3LVZtlXotVgyAAAAAABC6I/Wr6d0g58JzwAAAAAASUVORK5CYII=">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2223,10 +2222,10 @@ body:not(.petchat) #pet-fab{display:none}
   var NOOK_DEFAULT_KEY="sk-nook-live-fea90ecd3a05911228aafa6b3aacabf58b195bf949113cd78b59f3e81db6d412";
   // Optional but recommended: your proxy address (see nook-proxy.js), e.g. "https://sugar-nook.yourname.workers.dev/v1". When set, no key is sent from the page.
   var NOOK_PROXY="";
-  var SAMEORIGIN=location.protocol.indexOf("http")===0; // when served by server.js, /v1 on this same address forwards to Nook
+  var SAMEORIGIN=false; // when served by server.js, /v1 on this same address forwards to Nook
   var NOOK=NOOK_PROXY||"https://nookaiservices.ridgewoodstem.org/v1";
   // If the browser blocks a direct call (CORS), these public relays are tried in order. They can see your key and chats.
-  var NOOK_RELAYS=[function(u){return"https://corsproxy.io/?url="+encodeURIComponent(u)},function(u){return"https://thingproxy.freeboard.io/fetch/"+u}],NOOK_VIA=0;
+  var NOOK_RELAYS=[],NOOK_VIA=0;
   function ownKey(){try{return localStorage.getItem("sugar:nookkey")||""}catch(e){return""}}
   function nookKey(){return ownKey()||(/^PASTE_/.test(NOOK_DEFAULT_KEY||"")?"":NOOK_DEFAULT_KEY)}
   $("ai-st").onclick=function(){var k=prompt("Optional: use your own Nook key instead of the built-in one. Leave blank to go back to the built-in key.",ownKey());if(k!==null){try{localStorage.setItem("sugar:nookkey",k.trim())}catch(e){}aiStatus()}};
@@ -2237,7 +2236,7 @@ body:not(.petchat) #pet-fab{display:none}
     var tries=NOOK_PROXY?[tgt]:(SAMEORIGIN?[location.origin+"/v1/chat/completions"]:[]).concat([tgt],NOOK_RELAYS.map(function(f){return f(tgt)}));
     for(var ti=Math.min(NOOK_VIA,tries.length-1);ti<tries.length;ti++){
       try{r=await fetch(tries[ti],{method:"POST",signal:ctx.signal,headers:h,body:body});if(SAMEORIGIN&&!NOOK_PROXY&&ti===0&&!r.headers.get("x-sugar-proxy"))continue;NOOK_VIA=ti;break}
-      catch(e){if(e&&e.name==="AbortError")throw e;if(ti===tries.length-1){NOOK_VIA=0;throw new Error("The page you opened isn't being served by server.js, so nothing can forward the request to Nook. Stop whatever is running on this address, run node server.js in the sugar folder, and open the address it prints.")}}}
+      catch(e){if(e&&e.name==="AbortError")throw e;if(ti===tries.length-1){NOOK_VIA=0;throw new Error("Couldn't reach Nook from the browser. Nook has to allow browser requests (CORS) for the page to call it directly, or a small server (server.js) has to forward the request for you.")}}}
     if(!r.ok){var t="";try{t=(await r.json()).error.message}catch(e){}throw new Error(t||"Request failed ("+r.status+")")}
     if(!/event-stream/.test(r.headers.get("content-type")||"")){var j=await r.json();return j.choices[0].message.content}
     var rd=r.body.getReader(),td=new TextDecoder(),buf="",full="";
