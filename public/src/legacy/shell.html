@@ -1,0 +1,225 @@
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="inner" x="-10%" y="-10%" width="120%" height="130%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feGaussianBlur in="inv" stdDeviation="5" result="blur"/>
+    <feOffset in="blur" dx="0" dy="4" result="off"/>
+    <feFlood flood-color="#2f6f9f" flood-opacity=".75" result="tint"/>
+    <feComposite in="tint" in2="off" operator="in" result="shadow"/>
+    <feComposite in="shadow" in2="SourceAlpha" operator="in" result="inside"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inside"/></feMerge>
+  </filter>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-games" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11"/><line x1="8" x2="8" y1="9" y2="13"/><line x1="15" x2="15.01" y1="12" y2="12"/><line x1="18" x2="18.01" y1="10" y2="10"/><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59l-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258q-.01-.075-.017-.151A4 4 0 0 0 17.32 5"/></symbol>
+  <symbol id="i-browser" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-movies" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m6.18 5.276 3.1 3.899"/></symbol>
+  <symbol id="i-manga" viewBox="0 0 24 24"><path d="M12 5v16"/><path d="M16 13h2"/><path d="M16 9h2"/><path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/><path d="M6 13h2"/><path d="M6 9h2"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><circle cx="8" cy="8" r=".6"/><circle cx="16" cy="8" r=".6"/><circle cx="12" cy="12" r=".6"/><circle cx="8" cy="16" r=".6"/><circle cx="16" cy="16" r=".6"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M21 16V3a1 1 0 0 0-1.28-.96l-10 2.917a1 1 0 0 0-.72.96V19"/><path d="M21 6 9 9.5"/><circle cx="18" cy="16" r="3"/><circle cx="6" cy="19" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M16 10a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 14.286V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/><path d="M20 9a2 2 0 0 1 2 2v10.286a.71.71 0 0 1-1.212.502l-2.202-2.202A2 2 0 0 0 17.172 19H10a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></symbol>
+  <symbol id="i-smile-plus" viewBox="0 0 24 24"><path d="M22 11v1a10 10 0 1 1-9-10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/><path d="M16 5h6"/><path d="M19 2v6"/></symbol>
+  <symbol id="i-reply" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-cat" viewBox="0 0 24 24"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5"/><path d="M16 14v.5"/><path d="M11.25 16.25h1.5L12 17l-.75-.75Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-cherry" viewBox="0 0 24 24"><path d="M2 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"/><path d="M12 17a5 5 0 0 0 10 0c0-2.76-2.5-5-5-3-2.5-2-5 .24-5 3Z"/><path d="M7 14c3.22-2.91 4.29-8.75 5-12 1.66 2.38 4.94 9 5 12"/><path d="M22 9c-4.29 0-7.14-2.33-10-7 5.71 0 10 4.67 10 7Z"/></symbol>
+  <symbol id="i-citrus" viewBox="0 0 24 24"><path d="M21.66 17.67a1.08 1.08 0 0 1-.04 1.6A12 12 0 0 1 4.73 2.38a1.1 1.1 0 0 1 1.61-.04z"/><path d="M19.65 15.66A8 8 0 0 1 8.35 4.34"/><path d="m14 10-5.5 5.5"/><path d="M14 17.85V10H6.15"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="i-star2" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="i-crown" viewBox="0 0 24 24"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+  <symbol id="i-spade" viewBox="0 0 24 24"><path d="M12 18v4"/><path d="M2 14.499a5.5 5.5 0 0 0 9.591 3.675.6.6 0 0 1 .818.001A5.5 5.5 0 0 0 22 14.5c0-2.29-1.5-4-3-5.5l-5.492-5.312a2 2 0 0 0-3-.02L5 8.999c-1.5 1.5-3 3.2-3 5.5"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 6V2H8"/><path d="M15 11v2"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M20 16a2 2 0 0 1-2 2H8.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 4 20.286V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/><path d="M9 11v2"/></symbol>
+  <symbol id="i-casino" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <symbol id="i-account" viewBox="0 0 24 24"><path d="M17.925 20.056a6 6 0 0 0-11.851.001"/><circle cx="12" cy="11" r="4"/><circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-about" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.57 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-bookmarks" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z"/></symbol>
+<symbol id="i-extensions" viewBox="0 0 24 24"><path d="M10 22V7a1 1 0 0 0-1-1H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5a1 1 0 0 0-1-1H2"/><rect x="14" y="2" width="8" height="8" rx="1"/></symbol>
+</svg>
+<div id="wall"></div><div id="shade"></div><div id="dim"></div><div id="sugar-snow" aria-hidden="true"></div>
+
+<main class="view active" id="page-home">
+  <div class="brand"><span class="logo-wrap"><img id="logo" src="/assets/f757fbb618fa199a.png" alt=""></span><h1>sugar</h1></div>
+  <p class="tagline">we are all using sugar right?</p>
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="Search the web or type a URL" aria-label="Search the web or type a URL" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" autofocus>
+    <div id="sug" class="glass" hidden></div>
+  </div>
+  <div id="hact" class="hact" hidden></div>
+  <div id="cw" class="cw" hidden></div>
+  <section id="lucky" class="lucky" aria-label="Feeling lucky">
+    <div class="lk-row">
+      <span class="lk-d" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-dice"/></svg></span>
+      <div class="lk-t"><b>Feeling lucky?</b><span>Roll for a game, movie, or manga</span></div>
+      <div class="lk-btns" id="lk-btns"></div>
+    </div>
+    <div class="lk-wrap"><div class="lk-in">
+      <div class="lk-stage" id="lk-stage"><div class="lk-reel" id="lk-reel"></div><div class="lk-fade"></div><div class="lk-mark"></div></div>
+      <div class="lk-res" id="lk-res" aria-live="polite"></div>
+    </div></div>
+  </section>
+</main>
+
+<section class="view scroll" id="page-movies">
+  <header id="mv-head" class="mv-head">
+    <h2 class="mv-title">movies</h2>
+    <div class="seg" id="mv-seg"><button type="button" class="on" data-t="all">All</button><button type="button" data-t="movie">Movies</button><button type="button" data-t="tv">TV shows</button><button type="button" data-t="anime">Anime</button></div>
+    <div class="search mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mq" type="text" placeholder="Search everything" aria-label="Search" autocomplete="off" spellcheck="false"></div>
+  </header>
+  <div id="sugar-movie-hero"></div><div id="mv-list"></div>
+  <div id="mv-detail" hidden></div>
+  <p class="mv-foot">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+</section>
+
+<section class="view bwv" id="page-browser">
+  <div class="bbar">
+    <button class="ib" id="bw-back" type="button" aria-label="Back">←</button><button class="ib" id="bw-fwd" type="button" aria-label="Forward">→</button>
+    <button class="ib" id="bw-reload" type="button" aria-label="Reload">↻</button><button class="ib" id="bw-homebtn" type="button" aria-label="Start">⌂</button>
+    <div class="search mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="bw-url" type="text" placeholder="Search or enter address" aria-label="Address" autocomplete="off" spellcheck="false"></div>
+    <button class="ib" id="bw-ext" type="button" aria-label="Open in a new tab">↗</button>
+    <button class="ib" id="bw-star" type="button" aria-label="Bookmark this page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-bookmarks"/></svg></button>
+    <button class="ib" id="bw-extb" type="button" aria-label="Extensions"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-extensions"/></svg></button>
+  </div>
+  <div id="hbm" class="hbm"></div>
+  <div class="bframe">
+    <div id="bw-home" class="bw-home"><h2 class="mv-title">where to?</h2><div class="tiles" id="bw-tiles"></div><p class="mv-note">Some sites don't allow being shown inside another page. If one stays blank, use ↗ to open it in a new tab.</p></div>
+    <iframe id="bw-frame" title="Browser" hidden sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-presentation allow-popups-to-escape-sandbox" referrerpolicy="no-referrer"></iframe>
+  </div>
+</section>
+<section class="view scroll" id="page-manga">
+  <header id="mg-head" class="mv-head">
+    <h2 class="mv-title">manga</h2>
+    <div class="seg" id="mg-seg"><button type="button" class="on" data-t="pop">Popular</button><button type="button" data-t="new">Latest</button><button type="button" data-t="top">Top rated</button><button type="button" data-t="lib">Library</button></div>
+    <div class="search mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="mg-q" type="text" placeholder="Search manga" aria-label="Search manga" autocomplete="off" spellcheck="false"></div>
+  </header>
+  <div id="mg-list"></div>
+  <div id="mg-detail" hidden></div>
+  <div id="mg-read" hidden></div>
+  <p class="mv-foot">Manga data and pages come from MangaDex. Chapters are fan translations credited to their groups, so please support the creators and the official releases.</p>
+</section>
+<section class="view scroll" id="page-music"><header class="mv-head"><h2 class="mv-title">music</h2><div class="search mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="m-q" type="text" placeholder="Search YouTube Music or paste a link" aria-label="Search music" autocomplete="off" spellcheck="false"></div></header>
+<div class="mp glass" id="mp" hidden><div class="mp-top"><img id="mp-art" alt=""><div class="mp-meta"><b id="mp-t"></b><span id="mp-a"></span></div><div class="ctl" id="mp-ctl"></div><label class="tb" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="mp-vid">Show video</label></div>
+<div class="mp-seek"><span id="mp-c">0:00</span><input type="range" id="mp-s" min="0" max="1000" value="0" aria-label="Seek"><span id="mp-d">0:00</span><input type="range" id="mp-v" min="0" max="100" value="80" aria-label="Volume"></div>
+<div class="mp-body"><div class="lyr" id="mp-lyrics"></div><div class="mpv" id="m-player"></div></div></div><div id="m-list"></div></section>
+<section class="view scroll" id="page-games"><header class="mv-head" id="g-head"><h2 class="mv-title">games</h2><div class="seg" id="g-cats"><button type="button" class="on" data-c="all">All</button><button type="button" data-c="sugar">sugar</button><button type="button" data-c="ckv">ckv</button><button type="button" data-c="ugs">ugs</button><button type="button" data-c="gn">gn math</button></div><div class="search mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="g-q" type="text" placeholder="Search games" aria-label="Search games" autocomplete="off" spellcheck="false"></div></header>
+<div id="g-list"></div><div id="g-play" hidden><div class="gbar"><button class="btn" id="g-back" type="button">Back</button><b id="g-title"></b><button class="btn" id="g-reload" type="button">Reload</button><button class="btn" id="g-full" type="button">Fullscreen</button></div><iframe class="gframe" id="g-frame" title="Game" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen></iframe></div></section>
+<section class="view aiv" id="page-ai">
+  <header class="ai-h"><div class="ai-orb"></div><div><h2>sugar ai</h2><span id="ai-st">Not connected yet</span></div><button class="ai-ib" id="ai-hb" type="button" aria-label="Chat history" title="Chat history"></button>
+  <div class="ai-sw"><button class="ai-model" id="ai-model" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Choose model"></button><div class="ai-menu glass" id="ai-menu" role="listbox" hidden></div></div>
+  <button class="btn" id="ai-new" type="button">New chat</button></header>
+  <aside class="ai-hist glass" id="ai-hist" hidden aria-label="Chat history"><h3>History</h3><div id="ai-hl"></div></aside>
+  <div id="sugar-ai-usage"></div><div class="ai-msgs" id="ai-msgs" aria-live="polite"></div>
+  <div class="ai-comp glass"><textarea id="ai-in" rows="1" placeholder="Ask sugar anything" aria-label="Message"></textarea><div id="sugar-ai-controls"></div><button id="ai-send" type="button" aria-label="Send"></button></div>
+</section>
+<section class="view scroll" id="page-casino"><header class="mv-head"><h2 class="mv-title">casino</h2><div class="cz-balh" aria-label="Coin balance"><i class="cz-coin"></i><b id="cz-bal">0</b></div></header>
+<div id="cz-root"></div></section>
+<section class="view scroll" id="page-about">
+  <div class="abt"><img class="abt-logo" src="/assets/f757fbb618fa199a.png" alt=""><h2 class="mv-title">sugar</h2><p class="abt-tag">we are all using sugar right?</p>
+    <p class="abt-p">Sugar is a start page that's a little sweeter than a blank tab. Search the web, hop between pages from the island, pick up shows where you left off, and make it look the way you like.</p></div>
+  <div class="sgrid">
+    <div class="scard glass"><h3>Dynamic island</h3><p>Hover the top of the screen for pages, the clock and whatever music is playing. Games, shows and manga show up on your home screen.</p></div>
+    <div class="scard glass"><h3>Entertainment</h3><p>Movies, TV shows and anime from TMDB, with seasons, episodes and search.</p></div>
+    <div class="scard glass"><h3>Browser</h3><p>Open sites without leaving sugar. Sites that block embedding open in a new tab.</p></div>
+    <div class="scard glass"><h3>Wallpapers</h3><p>Switch wallpapers, upload your own, and tune blur, brightness and saturation.</p></div>
+    <div class="scard glass"><h3>Right-click menu</h3><p>Quick actions for wallpapers, the frame and your appearance settings.</p></div>
+    <div class="scard glass"><h3>Credits</h3><p>Movie data and images from TMDB, which does not endorse or certify sugar. Manga from MangaDex. Icons by Lucide. Type by Unbounded and Manrope.</p></div>
+  </div>
+  <p class="mv-foot">sugar 0.1</p>
+</section>
+<section class="view scroll" id="page-settings">
+  <h2 class="mv-title" style="margin-bottom:28px">settings</h2>
+  <div class="sgrid">
+    <div class="scard glass"><h3>Wallpaper</h3><div id="s-thumbs"></div><label class="tb up2" for="file">Upload your own</label>
+      <label class="row">Blur <input class="ks" data-k="blur" type="range" min="0" max="40"></label>
+      <label class="row">Brightness <input class="ks" data-k="bri" type="range" min="30" max="120"></label>
+      <label class="row">Saturation <input class="ks" data-k="sat" type="range" min="0" max="200"></label>
+      <label class="row">Vignette <input class="ks" data-k="vig" type="range" min="0" max="90"></label>
+      <label class="row sw">Frame and island <input class="kf" type="checkbox"></label></div>
+    <div class="scard glass"><h3>Search</h3><label class="col">Search engine<select id="s-eng"></select></label></div>
+    <div class="scard glass"><h3>Movies and TV</h3>
+      <label class="col">TMDB key<input id="s-key" type="password" placeholder="v3 key or v4 token" autocomplete="off"></label>
+      <label class="col">Movie player URL<input id="s-pm" type="text" placeholder="https://.../movie/{id}" autocomplete="off"></label>
+      <label class="col">TV player URL<input id="s-pt" type="text" placeholder="https://.../tv/{id}/{season}/{episode}" autocomplete="off"></label>
+      <p>Use only a player source you have the rights to use.</p></div>
+    <div class="scard glass"><h3>Data</h3><div class="btns"><button class="tb" id="s-cw" type="button">Clear continue watching</button><button class="tb" id="s-act" type="button">Clear activity</button><button class="tb" id="s-reset" type="button">Reset appearance</button></div></div>
+  </div>
+</section>
+
+<section class="view chatv" id="page-chat"></section>
+<section class="view scroll" id="page-account"><div class="acc-wrap" id="acc-root"></div></section>
+<nav id="tabs" aria-label="Tabs"></nav>
+<div id="extpop" class="glass"><h3 style="margin:0 0 4px;font:700 16px var(--text);color:var(--ice)">Extensions</h3><p class="mv-note" style="margin:0;font-size:12px">Placeholders for now.</p><div id="ext-list"></div></div>
+<div id="rim"></div><div id="frame"></div><div id="edge"></div>
+<div id="islw"><i class="ear l"></i><div id="island" aria-label="Navigation and activity">
+  <div class="isl">
+    <div class="isl-top"><div class="l"><img src="/assets/f757fbb618fa199a.png" alt=""><i class="eqb" id="eq" hidden><b></b><b></b><b></b></i></div><span id="t1"></span></div>
+    <div class="isl-open" id="open">
+      <nav id="nav" aria-label="Pages"><i id="ind"></i></nav>
+      <p class="hint" id="hint"></p>
+      <div class="acts" id="acts"></div>
+    </div>
+  </div>
+</div><i class="ear r"></i></div>
+<div id="fade"></div>
+
+<button id="toggle" type="button" aria-label="Wallpaper settings" aria-expanded="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-8 9"/></svg>
+</button>
+<section id="panel" class="glass" aria-label="Wallpaper settings">
+  <header>Wallpaper <button class="tb" id="reset" type="button">Reset</button></header>
+  <div id="thumbs"></div>
+  <label class="tb" id="up" for="file">Upload your own</label><input type="file" id="file" accept="image/*" hidden>
+  <label class="row">Blur <input type="range" id="blur" min="0" max="40" step="1"></label>
+  <label class="row">Brightness <input type="range" id="bri" min="30" max="120" step="1"></label>
+  <label class="row">Saturation <input type="range" id="sat" min="0" max="200" step="1"></label>
+  <label class="row">Vignette <input type="range" id="vig" min="0" max="90" step="1"></label>
+  <label class="row sw">Frame and island <input type="checkbox" id="frm"></label>
+</section>
+
+<div id="menu" class="glass" role="menu">
+  <button data-a="next" role="menuitem">Next wallpaper</button>
+  <button data-a="prev" role="menuitem">Previous wallpaper</button>
+  <button data-a="customize" role="menuitem">Customize wallpaper</button>
+  <hr>
+  <button data-a="focus" role="menuitem">Focus search</button>
+  <button data-a="frame" role="menuitem">Toggle frame and island</button>
+  <button data-a="demo" role="menuitem">Demo activities</button>
+  <button data-a="reset" role="menuitem">Reset appearance</button>
+</div>
+
+
+
+
+
+<section class="view sugar-not-found" id="page-404"><div id="sugar-404"></div></section>

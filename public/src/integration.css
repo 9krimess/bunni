@@ -1,0 +1,155 @@
+/* Sugar's original wallpaper, fonts and glass are the design authority.
+   Only React-owned surfaces and their containment are styled here. */
+html, body, #root, #sugar-original-shell { height: 100%; }
+#sugar-original-shell { display: contents; }
+#sugar-snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+:root {
+  --sugar-rb-surface: rgba(212,239,255,.075);
+  --sugar-rb-shine: inset 0 1px 1px rgba(255,255,255,.26), inset 0 0 0 1px rgba(212,239,255,.08);
+}
+.sugar-title-container { position: relative; display: inline-block; font: inherit; overflow: visible; }
+.brand h1 { overflow: visible; }
+.brand h1 .variable-proximity { font-family: inherit; font-size: inherit; letter-spacing: inherit; }
+.brand h1 .shiny-text { vertical-align: baseline; font: inherit; letter-spacing: inherit; line-height: 1.22; padding-bottom: .09em; margin-bottom: -.09em; overflow: visible; }
+.brand h1 .shiny-text__glow { overflow: visible; }
+.sugar-light-title { display: inline-block; line-height: 1.22; padding-bottom: .09em; margin-bottom: -.09em; color: var(--ice); }
+.sugar-light-title:hover { animation: sugar-title-light 2s ease-in-out infinite; }
+@keyframes sugar-title-light { 50% { color: #fff; text-shadow: 0 0 18px #d4efff77; } }
+.ai-orb { background: transparent !important; animation: none !important; box-shadow: none !important; overflow: hidden; filter: drop-shadow(0 0 10px #a3d9ff22); }
+.ai-orb > .strands-container { width: 100%; height: 100%; }
+#sugar-header-orb { width: 40px; height: 40px; flex: none; }
+#ai-send { display: none !important; }
+
+/* A contained chat panel, with the same visual grammar as meowity. History is
+   a real adjacent column, never an overlay over the title or message stream. */
+.view.aiv.active { padding: 84px clamp(20px,4vw,48px) 88px; gap: 0; animation: none; }
+.sugar-ai-workspace { flex: 1; min-height: 0; width: min(1180px,100%); margin: 0 auto; display: grid; grid-template-columns: 252px minmax(0,1fr); gap: 16px; }
+.sugar-ai-workspace:has(#ai-hist[hidden]) { grid-template-columns: minmax(0,1fr); max-width: 930px; }
+.sugar-ai-panel { min-height: 0; min-width: 0; display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: rgba(12,18,30,.43); }
+.sugar-ai-workspace .ai-hist { position: relative; inset: auto; width: auto; min-width: 0; height: 100%; padding: 18px 12px; border-radius: 26px; z-index: 1; animation: none; overflow: hidden; background: rgba(12,18,30,.35); }
+.sugar-ai-panel .ai-h { width: 100%; margin: 0; padding: 17px 20px 14px; gap: 12px; flex: none; box-shadow: 0 1px 0 rgba(212,239,255,.08); }
+.sugar-ai-panel .ai-h h2 { font-size: 18px; }
+.sugar-ai-panel .ai-h>div:nth-child(2) { min-width: 0; }
+.sugar-ai-panel .ai-h #ai-st { font-size: 11px; }
+.sugar-ai-panel .ai-msgs { width: 100%; margin: 0; gap: 18px; padding: 20px; overflow-x: hidden; }
+.sugar-ai-panel .ai-empty { width: 100%; padding: 14px 0; gap: 12px; }
+.sugar-ai-panel .ai-empty h3 { font-size: 25px; }
+.sugar-ai-panel .ai-empty .ai-orb { width: 76px; height: 76px; }
+.sugar-ai-panel .ai-empty p { font-size: 14px; }
+.sugar-ai-panel .ai-chip { padding: 9px 13px; font-size: 12px; }
+.sugar-ai-panel .ai-m { flex: none; }
+.sugar-ai-panel .ai-m.a>.ai-orb { margin-top: 9px; }
+.sugar-ai-panel .ai-m.a>div:not(.ai-orb) { max-width: min(670px,calc(100% - 42px)); }
+.sugar-ai-panel .ai-m.a .ai-b { background: rgba(212,239,255,.07); box-shadow: inset 0 1px 0 rgba(255,255,255,.10); border-radius: 6px 20px 20px; padding: 12px 16px 4px; }
+.sugar-ai-panel .ai-m.u .ai-b { background: rgba(106,168,255,.30); border-radius: 20px 20px 6px; padding: 11px 16px; }
+.sugar-ai-panel .ai-tools { margin-left: 8px; margin-top: 3px; }
+.sugar-ai-panel .ai-tools button { width: auto; height: 26px; padding: 0 8px; font-size: 10px; }
+.sugar-ai-panel .ai-comp { flex: none; width: auto; margin: 10px 16px 16px; padding: 7px 8px 7px 18px; border-radius: 25px; background: rgba(212,239,255,.075); box-shadow: var(--sugar-rb-shine); backdrop-filter: blur(18px) saturate(170%); gap: 8px; }
+.sugar-ai-panel .ai-comp textarea { min-width: 60px; padding: 8px 0; font-size: 14px; max-height: 130px; }
+#sugar-ai-controls { position: relative; display: flex; gap: 8px; align-items: center; flex: none; }
+.sugar-stop { padding: 9px 12px; font-size: 12px; }
+.sugar-voice-status { position: absolute; bottom: calc(100% + 8px); right: 0; width: min(440px,74vw); padding: 8px 12px; font-size: 11px; border-radius: 14px; background: rgba(12,18,30,.94); }
+.sugar-thought { padding: 9px 13px; margin-left: 42px; font-family: var(--text); color: var(--ice-soft); border-radius: 18px; background: rgba(212,239,255,.045); width: fit-content; max-width: calc(100% - 42px); }
+.sugar-thought .thought-line { --tl-font: 13px !important; }
+.sugar-animated-markdown { overflow-wrap: anywhere; }
+.sugar-animated-markdown .text-type { display: inline; white-space: pre-wrap; vertical-align: baseline; }
+.sugar-animated-markdown .text-type__char { white-space: pre-wrap; }
+.sugar-type-controls { display: flex; justify-content: flex-end; min-height: 24px; padding-top: 3px; }
+.sugar-skip { padding: 3px 9px; border: 0; border-radius: 99px; background: rgba(212,239,255,.09); color: var(--ice); font: 600 11px var(--text); cursor: pointer; box-shadow: inset 0 1px 0 #ffffff22; }
+.sugar-skip:hover, .sugar-skip:focus-visible { background: rgba(212,239,255,.18); }
+.sugar-history { display: grid; gap: 8px; }
+.sugar-archive-filter { font-size: 11px; justify-self: start; margin: 0 4px 8px; }
+.sugar-history-open { border: 0; background: none; padding: 9px 12px; width: 100%; height: 100%; color: inherit; text-align: left; cursor: pointer; min-width: 0; font-family: var(--text); }
+.sugar-history-open b, .sugar-history-open small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sugar-history-open b { font-size: 12px; }
+.sugar-history-open small { font-size: 10px; opacity: .6; margin-top: 3px; }
+.sugar-history-open.on { background: rgba(212,239,255,.07); }
+.sugar-history .swipe-row { box-shadow: var(--sugar-rb-shine); backdrop-filter: blur(12px); }
+.sugar-history .swipe-row:not([data-open]):not([data-dragging]) .swipe-row__rail { visibility: hidden; }
+
+/* Allowance is an integrated glass status strip, not an unstyled disclosure. */
+#sugar-ai-usage { flex: none; min-width: 0; }
+.sugar-quota { margin: 12px 18px 0; font: 500 11px/1.6 var(--text); color: var(--ice-soft); text-align: left; border-radius: 16px; background: rgba(212,239,255,.045); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+.sugar-quota summary { cursor: pointer; display: flex; align-items: center; gap: 12px; padding: 10px 12px; list-style: none; }
+.sugar-quota summary::-webkit-details-marker { display: none; }
+.sugar-quota-label { display: grid; font-size: 12px; font-weight: 700; margin-right: auto; white-space: nowrap; }
+.sugar-quota-label small { font-size: 10px; opacity: .6; font-weight: 500; }
+.sugar-quota-balances { display: flex; gap: 18px; flex-wrap: wrap; }
+.sugar-quota-balances>span { display: grid; }
+.sugar-quota-balances b { font-size: 12px; font-weight: 600; }
+.sugar-quota-balances small { font-size: 10px; opacity: .6; }
+.sugar-quota-chevron { font-size: 18px; opacity: .6; transition: transform .2s; }
+.sugar-quota[open] .sugar-quota-chevron { transform: rotate(180deg); }
+.sugar-quota[data-blocked] summary { color: #f29b91; }
+.sugar-quota-windows { display: flex; gap: 20px; padding: 0 12px 8px; }
+.sugar-quota-windows>div { display: grid; min-width: 0; flex: 1; }
+.sugar-quota-windows b { font-size: 11px; }
+.sugar-quota meter { width: 100%; height: 6px; accent-color: var(--ice); }
+.sugar-quota p { margin: 0; padding: 0 12px 12px; max-width: 720px; opacity: .65; font-size: 10px; }
+
+/* Real React Bits, themed through props/wrappers only: no source changes. */
+.fold-send__surface { background-image: linear-gradient(145deg,#ffffff0d,transparent) !important; box-shadow: var(--sugar-rb-shine),0 4px 14px #00000018; backdrop-filter: blur(14px) saturate(170%); }
+.fold-send { color: var(--ice-soft); font-size: 12px; }
+.voice-pill__button, .voice-pill__bg { box-shadow: var(--sugar-rb-shine); backdrop-filter: blur(12px) saturate(170%); }
+.sugar-server-notifications { display: grid; gap: 8px; padding: 10px 12px 14px; }
+.sugar-server-bell { display: grid; gap: 6px; min-width: 0; }
+.sugar-server-bell>span { font: 600 10px var(--text); opacity: .6; padding-left: 5px; }
+.sugar-server-bell .bell-toggle { max-width: 100%; justify-self: start; }
+.sugar-server-bell .bell-toggle__button { font-family: var(--text); font-weight: 600; box-shadow: var(--sugar-rb-shine),0 5px 14px #00000014; backdrop-filter: blur(18px) saturate(170%); }
+.sugar-server-bell .bell-toggle[data-on=true] .bell-toggle__button { box-shadow: inset 0 1px 1px #ffffff55,inset 0 0 0 1px #d4efff33,0 4px 12px #00000014; }
+.sugar-switch-host { display: inline-flex; flex: none; }
+#page-settings input[type=checkbox][hidden] { display: none; }
+#page-settings .row.sw { min-height: 44px; }
+.sugar-effects-card { padding: 20px; border-radius: 26px; min-width: 0; }
+.sugar-effects-card h3 { margin-top: 0; font: 700 16px var(--text); }
+.sugar-effects-card p { font: 500 12px/1.65 var(--text); opacity: .65; margin-bottom: 0; }
+.sugar-effect-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; font: 500 12px var(--text); min-height: 52px; }
+#mp-v[hidden] { display: none; }
+#sugar-volume { width: 200px; flex: none; margin-left: 8px; color: var(--ice-soft); }
+.wake-slider { border-radius: 18px; background: var(--sugar-rb-surface); box-shadow: var(--sugar-rb-shine); }
+.sugar-not-found.active { display: flex; align-items: center; justify-content: center; overflow: auto; padding: 84px 24px 40px; }
+.sugar-404-content { width: min(900px,100%); text-align: center; color: var(--ice); }
+.sugar-404-content .curved-loop-jacket { min-height: 0; height: 190px; }
+.sugar-404-number { display: flex; justify-content: center; margin: -12px 0 18px; }
+.sugar-404-content p { font: 600 16px var(--text); color: var(--ice-soft); }
+.sugar-start-error { position: fixed; inset: 40% 10% auto; z-index: 100000; padding: 24px; border-radius: 24px; background: #0c121e; color: #eaf8ff; }
+html[data-effects=light] .sugar-ai-panel,
+html[data-effects=light] .sugar-ai-workspace .ai-hist { backdrop-filter: blur(8px) saturate(130%); }
+@media(max-width:1100px) {
+  .sugar-ai-workspace { grid-template-columns: 220px minmax(0,1fr); }
+  .sugar-quota-balances { gap: 8px; }
+}
+@media(max-width:900px) {
+  .view.aiv.active { padding-top: 112px; }
+  .sugar-ai-workspace, .sugar-ai-workspace:has(#ai-hist[hidden]) { grid-template-columns: minmax(0,1fr); position: relative; }
+  .sugar-ai-workspace .ai-hist { position: absolute; z-index: 20; top: 78px; left: 10px; bottom: 90px; height: auto; width: min(280px,calc(100% - 20px)); background: rgba(12,18,30,.94); }
+  #sugar-volume { width: 145px; }
+}
+@media(max-width:600px) {
+  .view.aiv.active { padding: 104px 20px 86px; }
+  .sugar-ai-panel .ai-h { padding: 13px 12px; gap: 8px; flex-wrap: wrap; }
+  .sugar-ai-panel .ai-h h2 { font-size: 15px; }
+  #sugar-header-orb { width: 32px; height: 32px; }
+  .sugar-ai-panel .ai-h #ai-st { font-size: 9px; }
+  .sugar-ai-panel #ai-new { padding: 9px 12px; font-size: 11px; }
+  .sugar-ai-panel .ai-ib { width: 32px; height: 32px; }
+  .sugar-ai-panel .ai-model { padding: 7px; gap: 0; }
+  .sugar-quota { margin: 8px 10px 0; }
+  .sugar-quota summary { padding: 8px; gap: 8px; flex-wrap: wrap; }
+  .sugar-quota-label { font-size: 10px; }
+  .sugar-quota-balances { width: 100%; order: 2; justify-content: space-between; gap: 5px; }
+  .sugar-quota-balances b { font-size: 9px; }
+  .sugar-quota-windows { flex-wrap: wrap; gap: 8px; }
+  .sugar-quota-windows>div { min-width: 160px; }
+  .sugar-ai-panel .ai-msgs { padding: 14px 10px; }
+  .sugar-ai-panel .ai-empty h3 { font-size: 20px; }
+  .sugar-ai-panel .ai-empty .ai-orb { width: 58px; height: 58px; }
+  .sugar-ai-panel .ai-empty p { font-size: 12px; }
+  .sugar-ai-panel .ai-chip { font-size: 10px; padding: 7px 10px; }
+  .sugar-ai-panel .ai-b { font-size: 13px; }
+  .sugar-ai-panel .ai-comp { margin: 8px; padding: 8px 10px; flex-wrap: wrap; border-radius: 22px; }
+  .sugar-ai-panel .ai-comp textarea { flex-basis: 100%; }
+  #sugar-ai-controls { margin-left: auto; }
+  .sugar-thought { margin-left: 0; max-width: 100%; }
+  #sugar-volume { width: 120px; margin-left: 0; }
+}

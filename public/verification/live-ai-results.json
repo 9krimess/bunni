@@ -1,0 +1,34 @@
+{
+  "statuses": [
+    200
+  ],
+  "timedOut": false,
+  "messages": [
+    {
+      "role": "user",
+      "note": false,
+      "length": 19
+    },
+    {
+      "role": "assistant",
+      "note": false,
+      "length": 2
+    }
+  ],
+  "animatedAssistant": 1,
+  "usage": {
+    "short": {
+      "remaining": 49980,
+      "resetAt": 1797888758536
+    },
+    "week": {
+      "remaining": 299980,
+      "resetAt": 1798475558536
+    },
+    "estimated": false,
+    "shared": false,
+    "blocked": false,
+    "blockedUntil": 0,
+    "windowRule": "fixed-from-first-request"
+  }
+}

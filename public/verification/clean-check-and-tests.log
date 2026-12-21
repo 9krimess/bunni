@@ -1,0 +1,78 @@
+
+> sugar-react@1.0.0 check
+> node --check server.mjs && node --check src/bridge.js && node --check src/notifications.js && node --check src/usage.mjs
+
+
+> sugar-react@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: new visitors do not inherit an unverifiable old shared-key screenshot
+ok 1 - new visitors do not inherit an unverifiable old shared-key screenshot
+  ---
+  duration_ms: 0.754278
+  type: 'test'
+  ...
+# Subtest: real token usage counts both prompt and completion
+ok 2 - real token usage counts both prompt and completion
+  ---
+  duration_ms: 0.894961
+  type: 'test'
+  ...
+# Subtest: missing usage produces an explicitly estimated count
+ok 3 - missing usage produces an explicitly estimated count
+  ---
+  duration_ms: 0.271076
+  type: 'test'
+  ...
+# Subtest: either window independently blocks at the limit
+ok 4 - either window independently blocks at the limit
+  ---
+  duration_ms: 0.15731
+  type: 'test'
+  ...
+# Subtest: five-hour reset does not erase weekly usage
+ok 5 - five-hour reset does not erase weekly usage
+  ---
+  duration_ms: 0.102464
+  type: 'test'
+  ...
+# Subtest: weekly reset clears the weekly counter
+ok 6 - weekly reset clears the weekly counter
+  ---
+  duration_ms: 0.091178
+  type: 'test'
+  ...
+# Subtest: authoritative shared quota may also be estimated
+ok 7 - authoritative shared quota may also be estimated
+  ---
+  duration_ms: 0.138253
+  type: 'test'
+  ...
+# Subtest: quota and rate-limit errors share the same treatment
+ok 8 - quota and rate-limit errors share the same treatment
+  ---
+  duration_ms: 0.356848
+  type: 'test'
+  ...
+# Subtest: usage preferences persist between store instances
+ok 9 - usage preferences persist between store instances
+  ---
+  duration_ms: 10.345464
+  type: 'test'
+  ...
+# Subtest: unread counts exclude own messages and the visible channel
+ok 10 - unread counts exclude own messages and the visible channel
+  ---
+  duration_ms: 0.722161
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60.122769

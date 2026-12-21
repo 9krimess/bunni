@@ -1,0 +1,1 @@
+PASS: SQL migration, atomic reservation/denial, exact reconciliation, idempotency, independent windows, expired reservations, weekly cap, anon access denied.

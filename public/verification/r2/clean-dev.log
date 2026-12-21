@@ -1,0 +1,11 @@
+
+> sugar-react@1.0.0 dev
+> vite --host 0.0.0.0 --port 5174
+
+
+  VITE v7.3.8  ready in 112 ms
+
+  ➜  Local:   http://localhost:5174/
+  ➜  Network: http://172.20.38.195:5174/
+6:01:58 PM [vite] (client) page reload games/__sugar_probe__/index.html
+6:01:58 PM [vite] (client) page reload games/__sugar_probe__/index.html

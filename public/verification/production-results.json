@@ -1,0 +1,50 @@
+{
+  "productionStart": "PASS",
+  "spaFallback": "PASS",
+  "shaderProxy": "PASS",
+  "originalWatchAction": "PASS",
+  "missingGameFolder": "clear in-frame 404 explanation",
+  "errors": [],
+  "responsive": [
+    {
+      "name": "tablet",
+      "route": "home",
+      "overflow": false
+    },
+    {
+      "name": "tablet",
+      "route": "ai",
+      "overflow": false
+    },
+    {
+      "name": "tablet",
+      "route": "movies",
+      "overflow": false
+    },
+    {
+      "name": "tablet",
+      "route": "settings",
+      "overflow": false
+    },
+    {
+      "name": "mobile",
+      "route": "home",
+      "overflow": false
+    },
+    {
+      "name": "mobile",
+      "route": "ai",
+      "overflow": false
+    },
+    {
+      "name": "mobile",
+      "route": "movies",
+      "overflow": false
+    },
+    {
+      "name": "mobile",
+      "route": "settings",
+      "overflow": false
+    }
+  ]
+}

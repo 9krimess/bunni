@@ -1,0 +1,74 @@
+
+> sugar-react@1.0.0 test
+> node --test tests/*.test.mjs
+
+TAP version 13
+# Subtest: new visitors do not inherit an unverifiable old shared-key screenshot
+ok 1 - new visitors do not inherit an unverifiable old shared-key screenshot
+  ---
+  duration_ms: 0.778353
+  type: 'test'
+  ...
+# Subtest: real token usage counts both prompt and completion
+ok 2 - real token usage counts both prompt and completion
+  ---
+  duration_ms: 0.875422
+  type: 'test'
+  ...
+# Subtest: missing usage produces an explicitly estimated count
+ok 3 - missing usage produces an explicitly estimated count
+  ---
+  duration_ms: 0.285339
+  type: 'test'
+  ...
+# Subtest: either window independently blocks at the limit
+ok 4 - either window independently blocks at the limit
+  ---
+  duration_ms: 0.161394
+  type: 'test'
+  ...
+# Subtest: five-hour reset does not erase weekly usage
+ok 5 - five-hour reset does not erase weekly usage
+  ---
+  duration_ms: 0.103356
+  type: 'test'
+  ...
+# Subtest: weekly reset clears the weekly counter
+ok 6 - weekly reset clears the weekly counter
+  ---
+  duration_ms: 0.09004
+  type: 'test'
+  ...
+# Subtest: authoritative shared quota may also be estimated
+ok 7 - authoritative shared quota may also be estimated
+  ---
+  duration_ms: 0.132504
+  type: 'test'
+  ...
+# Subtest: quota and rate-limit errors share the same treatment
+ok 8 - quota and rate-limit errors share the same treatment
+  ---
+  duration_ms: 0.342317
+  type: 'test'
+  ...
+# Subtest: usage preferences persist between store instances
+ok 9 - usage preferences persist between store instances
+  ---
+  duration_ms: 10.54156
+  type: 'test'
+  ...
+# Subtest: unread counts exclude own messages and the visible channel
+ok 10 - unread counts exclude own messages and the visible channel
+  ---
+  duration_ms: 0.704614
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 59.345567

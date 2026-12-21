@@ -1,0 +1,168 @@
+{
+  "before": {
+    "errors": [],
+    "pages": {
+      "404": {
+        "active": "home",
+        "path": "/sugar-original.html"
+      },
+      "home": {
+        "active": "home",
+        "title": "Sugar",
+        "headings": [
+          "sugar"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "ai": {
+        "active": "ai",
+        "title": "AI · Sugar",
+        "headings": [
+          "sugar ai",
+          "History",
+          "How can I help?"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "movies": {
+        "active": "movies",
+        "title": "Movies · Sugar",
+        "headings": [
+          "movies",
+          "Trending this week",
+          "Top rated movies",
+          "Top rated TV shows"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "music": {
+        "active": "music",
+        "title": "Music · Sugar",
+        "headings": [
+          "music",
+          "Popular music"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "chat": {
+        "active": "chat",
+        "title": "Chat · Sugar",
+        "headings": [
+          "chat"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "settings": {
+        "active": "settings",
+        "title": "Settings · Sugar",
+        "headings": [
+          "settings",
+          "Wallpaper",
+          "Search",
+          "Movies and TV",
+          "Data",
+          "Appearance",
+          "Frame and motion",
+          "Blue leaves"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      }
+    }
+  },
+  "after": {
+    "errors": [],
+    "pages": {
+      "404": {
+        "active": "404",
+        "path": "/not-a-sugar-page"
+      },
+      "home": {
+        "active": "home",
+        "title": "Sugar",
+        "headings": [
+          "sugarsugarsugarsugar"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "ai": {
+        "active": "ai",
+        "title": "AI · Sugar",
+        "headings": [
+          "sugar ai",
+          "History",
+          "How can I help?"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "movies": {
+        "active": "movies",
+        "title": "Movies · Sugar",
+        "headings": [
+          "movies",
+          "Avengers: Doomsday",
+          "Movies",
+          "Trending this week",
+          "Top rated movies",
+          "Top rated TV shows"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "music": {
+        "active": "music",
+        "title": "Music · Sugar",
+        "headings": [
+          "music",
+          "Popular music"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "chat": {
+        "active": "chat",
+        "title": "Chat · Sugar",
+        "headings": [
+          "chat"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "settings": {
+        "active": "settings",
+        "title": "Settings · Sugar",
+        "headings": [
+          "settings",
+          "Wallpaper",
+          "Search",
+          "Movies and TV",
+          "Data",
+          "Appearance",
+          "Frame and motion",
+          "Pixel snow"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      }
+    }
+  }
+}

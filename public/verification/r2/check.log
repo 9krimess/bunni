@@ -1,0 +1,4 @@
+
+> sugar-react@1.0.0 check
+> node --check server.mjs && node --check src/bridge.js && node --check src/notifications.js && node --check src/usage.mjs && node --check src/effects-mode.js
+

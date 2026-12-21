@@ -1,0 +1,313 @@
+{
+  "repository": "https://github.com/DavidHDev/react-bits",
+  "commit": "7fe393495a743d9ffa48665818c5a60ff99b77bc",
+  "committedAt": "2026-12-21T12:40:11Z",
+  "components": [
+    {
+      "name": "ShinyText",
+      "registryPath": "public/r/ShinyText-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/ShinyText-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "ShinyText/ShinyText.css",
+          "upstreamPath": "ShinyText.css",
+          "sha256": "6030200a8885aba91536e2e367a0ed316989f10122f9d91a20f09caf1b5f46ab"
+        },
+        {
+          "path": "ShinyText/ShinyText.jsx",
+          "upstreamPath": "ShinyText.jsx",
+          "sha256": "2f7fa6e4e929985b97bd3542383d748749c2ac32e0f498f37d87d7d9b35bb159"
+        }
+      ]
+    },
+    {
+      "name": "VariableProximity",
+      "registryPath": "public/r/VariableProximity-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/VariableProximity-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "VariableProximity/VariableProximity.css",
+          "upstreamPath": "VariableProximity.css",
+          "sha256": "52a8317f04f37c18ec9a3652a0c49efa8731d5a2f69b257fecca7e4de641f670"
+        },
+        {
+          "path": "VariableProximity/VariableProximity.jsx",
+          "upstreamPath": "VariableProximity.jsx",
+          "sha256": "8ee731b6536206ae4083c243c258c5b4dda4128d0e0e157bb1cc82c53b7755bb"
+        }
+      ]
+    },
+    {
+      "name": "TextType",
+      "registryPath": "public/r/TextType-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/TextType-JS-CSS.json",
+      "dependencies": [
+        "gsap@^3.13.0"
+      ],
+      "files": [
+        {
+          "path": "TextType/TextType.css",
+          "upstreamPath": "TextType.css",
+          "sha256": "59d7fb616b7a574ee388eaeea7de27e47d0fafb55c1a190f3f8bbcec6258fd96"
+        },
+        {
+          "path": "TextType/TextType.jsx",
+          "upstreamPath": "TextType.jsx",
+          "sha256": "85d94e0ee2595796b9e8c582daa007d9925346f3bbb42499e2fa537c4793e671"
+        }
+      ]
+    },
+    {
+      "name": "Strands",
+      "registryPath": "public/r/Strands-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/Strands-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "Strands/Strands.css",
+          "upstreamPath": "Strands.css",
+          "sha256": "c2682767a812fe2978969c43e073d5f90519548d05ba6ffee3493734018f693d"
+        },
+        {
+          "path": "Strands/Strands.jsx",
+          "upstreamPath": "Strands.jsx",
+          "sha256": "1dbb9d4f442622d2622032fff3c81901d86e83fcc84e2cb3aef991022f3d99c3"
+        }
+      ]
+    },
+    {
+      "name": "ThoughtLine",
+      "registryPath": "public/r/ThoughtLine-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/ThoughtLine-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        {
+          "path": "ThoughtLine/ThoughtLine.css",
+          "upstreamPath": "ThoughtLine.css",
+          "sha256": "d2d17042940fd01a0b6b0907dba753b5d200c37a08c38ecb456eef43af833f8c"
+        },
+        {
+          "path": "ThoughtLine/ThoughtLine.jsx",
+          "upstreamPath": "ThoughtLine.jsx",
+          "sha256": "23c2516c4a91e05f378695fa9b61023c5182f3f36ac5d2a44984ec8263450828"
+        }
+      ]
+    },
+    {
+      "name": "VoicePill",
+      "registryPath": "public/r/VoicePill-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/VoicePill-JS-CSS.json",
+      "dependencies": [
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        {
+          "path": "VoicePill/VoicePill.css",
+          "upstreamPath": "VoicePill.css",
+          "sha256": "e279fa3aa4ab6f66d1cd189651ec00cf544ca0f2628d5828ab356a0773c2fea0"
+        },
+        {
+          "path": "VoicePill/VoicePill.jsx",
+          "upstreamPath": "VoicePill.jsx",
+          "sha256": "ca3cb6b9708dd0b51c44077e22bce7c69a83063f83ae00198880f416bfc20a8d"
+        }
+      ]
+    },
+    {
+      "name": "FoldSend",
+      "registryPath": "public/r/FoldSend-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/FoldSend-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        {
+          "path": "FoldSend/FoldSend.css",
+          "upstreamPath": "FoldSend.css",
+          "sha256": "9fe832cdf6c2fc70528ec1f1edc2224e13db675d65ffb99beb9df0031bd2045d"
+        },
+        {
+          "path": "FoldSend/FoldSend.jsx",
+          "upstreamPath": "FoldSend.jsx",
+          "sha256": "1e76ae90728c1799a73109293fec95ceb5a1e195d4ea267de49b4862dc5ee05b"
+        }
+      ]
+    },
+    {
+      "name": "SwipeRow",
+      "registryPath": "public/r/SwipeRow-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/SwipeRow-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        {
+          "path": "SwipeRow/SwipeRow.css",
+          "upstreamPath": "SwipeRow.css",
+          "sha256": "f252af1d1f429f91f7c529bb434f98a854ddb77d4b23d78ad277771f5996e9d2"
+        },
+        {
+          "path": "SwipeRow/SwipeRow.jsx",
+          "upstreamPath": "SwipeRow.jsx",
+          "sha256": "03fd3c482de6c99cd63c53fb99fede2648f9262da4072a6f9ef0aeccaa70b021"
+        }
+      ]
+    },
+    {
+      "name": "OrbitImages",
+      "registryPath": "public/r/OrbitImages-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/OrbitImages-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "OrbitImages/OrbitImages.css",
+          "upstreamPath": "OrbitImages.css",
+          "sha256": "e648040230adb6f08d51fd91583b009e8d9b577c7128c42354cbee1fc4191643"
+        },
+        {
+          "path": "OrbitImages/OrbitImages.jsx",
+          "upstreamPath": "OrbitImages.jsx",
+          "sha256": "9842f7a22ab4ba3802979851558c9e83cfb72f4e35278db509c95177bb48abfc"
+        }
+      ]
+    },
+    {
+      "name": "LiquidDrag",
+      "registryPath": "public/r/LiquidDrag-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/LiquidDrag-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "LiquidDrag/LiquidDrag.css",
+          "upstreamPath": "LiquidDrag.css",
+          "sha256": "d02cf59caa88fd21997034e892b641ae0b60c41077114b7f95f8f71751132523"
+        },
+        {
+          "path": "LiquidDrag/LiquidDrag.jsx",
+          "upstreamPath": "LiquidDrag.jsx",
+          "sha256": "720dfc6a907f18bd15647939948ac6b2992428fa3f464f8edf69769921d06da5"
+        }
+      ]
+    },
+    {
+      "name": "BellToggle",
+      "registryPath": "public/r/BellToggle-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/BellToggle-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12",
+        "@hugeicons/react@^1.1.10",
+        "@hugeicons/core-free-icons@^4.3.3"
+      ],
+      "files": [
+        {
+          "path": "BellToggle/BellToggle.css",
+          "upstreamPath": "BellToggle.css",
+          "sha256": "8eb6c98088f5ddd19f9170dd900ba6de4a78923911ec1e6f5456664b2b1d766c"
+        },
+        {
+          "path": "BellToggle/BellToggle.jsx",
+          "upstreamPath": "BellToggle.jsx",
+          "sha256": "dbcc65a92a63f549d422ba3c2ac3b9b941074069cc536199d343b45266123ebc"
+        }
+      ]
+    },
+    {
+      "name": "WakeSlider",
+      "registryPath": "public/r/WakeSlider-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/WakeSlider-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        {
+          "path": "WakeSlider/WakeSlider.css",
+          "upstreamPath": "WakeSlider.css",
+          "sha256": "a081812551b82cc656b80a47b7e32ebb1d3d5c22486e22ab0f02b5dba8c4c5ca"
+        },
+        {
+          "path": "WakeSlider/WakeSlider.jsx",
+          "upstreamPath": "WakeSlider.jsx",
+          "sha256": "cfef6627bdff365deae15047327b353b25e31adaa2579e2791a4a667bdfb9a08"
+        }
+      ]
+    },
+    {
+      "name": "SquishSwitch",
+      "registryPath": "public/r/SquishSwitch-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/SquishSwitch-JS-CSS.json",
+      "dependencies": [
+        "motion@^12.23.12"
+      ],
+      "files": [
+        {
+          "path": "SquishSwitch/SquishSwitch.css",
+          "upstreamPath": "SquishSwitch.css",
+          "sha256": "0470ba85c44cf0c7d786c6a4097ebf03501e280bc3b20219ded549296b3e8120"
+        },
+        {
+          "path": "SquishSwitch/SquishSwitch.jsx",
+          "upstreamPath": "SquishSwitch.jsx",
+          "sha256": "c2230b218ff5595a5cbc447c11fe37fb302e65fdd53f6ec888d639b2a5c58677"
+        }
+      ]
+    },
+    {
+      "name": "PixelSnow",
+      "registryPath": "public/r/PixelSnow-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/PixelSnow-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "PixelSnow/PixelSnow.css",
+          "upstreamPath": "PixelSnow.css",
+          "sha256": "b7860bbbd8a6924e4161f063a9d2abcb1147b86986ca9989e66b95ef3de1fa9e"
+        },
+        {
+          "path": "PixelSnow/PixelSnow.jsx",
+          "upstreamPath": "PixelSnow.jsx",
+          "sha256": "dcf2bc894e43652b471067b18663c2a6f1c05003124ceb3a89119f6d7c5d6235"
+        }
+      ]
+    },
+    {
+      "name": "CurvedLoop",
+      "registryPath": "public/r/CurvedLoop-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/CurvedLoop-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "CurvedLoop/CurvedLoop.css",
+          "upstreamPath": "CurvedLoop.css",
+          "sha256": "5fc512cf43fe668b5e550256aa66554fbd1d762904cb34a0af068c02104bd865"
+        },
+        {
+          "path": "CurvedLoop/CurvedLoop.jsx",
+          "upstreamPath": "CurvedLoop.jsx",
+          "sha256": "fd4163d8737044255b9f05465a1cb921039ecee12d3694da60ad06124890af94"
+        }
+      ]
+    },
+    {
+      "name": "FuzzyText",
+      "registryPath": "public/r/FuzzyText-JS-CSS.json",
+      "registryUrl": "https://raw.githubusercontent.com/DavidHDev/react-bits/7fe393495a743d9ffa48665818c5a60ff99b77bc/public/r/FuzzyText-JS-CSS.json",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "FuzzyText/FuzzyText.jsx",
+          "upstreamPath": "FuzzyText/FuzzyText.jsx",
+          "sha256": "17c522247a71cfab823bfbf88608ee43b7bf6579d4123a770aaa80f4d6b71570"
+        }
+      ]
+    }
+  ]
+}

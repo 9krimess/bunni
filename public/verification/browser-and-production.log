@@ -1,0 +1,184 @@
+PASS Enter-to-send: FoldSend pending/success, TextType Markdown, real usage accounting
+PASS Mobile voice/send controls clear the original fixed corner buttons
+PASS Provider failure animates and FoldSend shows retry; retry uses the actual send path
+PASS Disconnected/no-model explanations also animate
+PASS Stop generation aborts the actual in-flight provider request
+PASS Switches control real settings and persist without replacing range inputs
+PASS Real TMDB orbit and LiquidDrag stay synchronized; shader, keyboard, arrows and drag work
+PASS WakeSlider changes a real audio element through the existing volume controller and persists
+PASS History SwipeRow archives/restores/deletes the real persisted conversation
+PASS VoicePill inserts recognized text for review, stops, and cancels without sending (recognizer fixture)
+PASS BellToggle persists per-server preferences and counts actual unread schema messages (account/API fixtures)
+PASS Provider 429 and exhausted local allowance block sends with animated limit messages
+PASS Working routes, invalid hash/path, and homepage return are distinct
+{
+  "before": {
+    "errors": [],
+    "pages": {
+      "404": {
+        "active": "home",
+        "path": "/sugar-original.html"
+      },
+      "home": {
+        "active": "home",
+        "title": "Sugar",
+        "headings": [
+          "sugar"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "ai": {
+        "active": "ai",
+        "title": "AI · Sugar",
+        "headings": [
+          "sugar ai",
+          "History",
+          "How can I help?"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "movies": {
+        "active": "movies",
+        "title": "Movies · Sugar",
+        "headings": [
+          "movies",
+          "Trending this week",
+          "Top rated movies",
+          "Top rated TV shows"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "music": {
+        "active": "music",
+        "title": "Music · Sugar",
+        "headings": [
+          "music",
+          "Popular music"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "chat": {
+        "active": "chat",
+        "title": "Chat · Sugar",
+        "headings": [
+          "chat"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      },
+      "settings": {
+        "active": "settings",
+        "title": "Settings · Sugar",
+        "headings": [
+          "settings",
+          "Wallpaper",
+          "Search",
+          "Movies and TV",
+          "Data",
+          "Appearance",
+          "Frame and motion",
+          "Blue leaves"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 12
+      }
+    }
+  },
+  "after": {
+    "errors": [],
+    "pages": {
+      "404": {
+        "active": "404",
+        "path": "/not-a-sugar-page"
+      },
+      "home": {
+        "active": "home",
+        "title": "Sugar",
+        "headings": [
+          "sugarsugarsugarsugar"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "ai": {
+        "active": "ai",
+        "title": "AI · Sugar",
+        "headings": [
+          "sugar ai",
+          "History",
+          "How can I help?"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "movies": {
+        "active": "movies",
+        "title": "Movies · Sugar",
+        "headings": [
+          "movies",
+          "Avengers: Doomsday",
+          "Movies",
+          "Trending this week",
+          "Top rated movies",
+          "Top rated TV shows"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "music": {
+        "active": "music",
+        "title": "Music · Sugar",
+        "headings": [
+          "music",
+          "Popular music"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "chat": {
+        "active": "chat",
+        "title": "Chat · Sugar",
+        "headings": [
+          "chat"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      },
+      "settings": {
+        "active": "settings",
+        "title": "Settings · Sugar",
+        "headings": [
+          "settings",
+          "Wallpaper",
+          "Search",
+          "Movies and TV",
+          "Data",
+          "Appearance",
+          "Frame and motion",
+          "Pixel snow"
+        ],
+        "brandFont": "Unbounded, \"Arial Rounded MT Bold\", system-ui, sans-serif",
+        "brandSize": "88px",
+        "views": 13
+      }
+    }
+  }
+}
+PASS production npm start/$PORT, real WebGL artwork proxy, original Watch action, SPA 404/home return, missing game folder, mobile/tablet screenshots
+[{"name":"tablet","route":"home","overflow":false},{"name":"tablet","route":"ai","overflow":false},{"name":"tablet","route":"movies","overflow":false},{"name":"tablet","route":"settings","overflow":false},{"name":"mobile","route":"home","overflow":false},{"name":"mobile","route":"ai","overflow":false},{"name":"mobile","route":"movies","overflow":false},{"name":"mobile","route":"settings","overflow":false}]
+{"statuses":[200],"timedOut":false,"messages":[{"role":"user","note":false,"length":19},{"role":"assistant","note":false,"length":2}],"animatedAssistant":1,"usage":{"short":{"remaining":49980,"resetAt":1797888758536},"week":{"remaining":299980,"resetAt":1798475558536},"estimated":false,"shared":false,"blocked":false,"blockedUntil":0,"windowRule":"fixed-from-first-request"}}

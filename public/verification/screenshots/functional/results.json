@@ -1,0 +1,54 @@
+[
+  {
+    "name": "Enter-to-send: FoldSend pending/success, TextType Markdown, real usage accounting",
+    "status": "PASS"
+  },
+  {
+    "name": "Mobile voice/send controls clear the original fixed corner buttons",
+    "status": "PASS"
+  },
+  {
+    "name": "Provider failure animates and FoldSend shows retry; retry uses the actual send path",
+    "status": "PASS"
+  },
+  {
+    "name": "Disconnected/no-model explanations also animate",
+    "status": "PASS"
+  },
+  {
+    "name": "Stop generation aborts the actual in-flight provider request",
+    "status": "PASS"
+  },
+  {
+    "name": "Switches control real settings and persist without replacing range inputs",
+    "status": "PASS"
+  },
+  {
+    "name": "Real TMDB orbit and LiquidDrag stay synchronized; shader, keyboard, arrows and drag work",
+    "status": "PASS"
+  },
+  {
+    "name": "WakeSlider changes a real audio element through the existing volume controller and persists",
+    "status": "PASS"
+  },
+  {
+    "name": "History SwipeRow archives/restores/deletes the real persisted conversation",
+    "status": "PASS"
+  },
+  {
+    "name": "VoicePill inserts recognized text for review, stops, and cancels without sending (recognizer fixture)",
+    "status": "PASS"
+  },
+  {
+    "name": "BellToggle persists per-server preferences and counts actual unread schema messages (account/API fixtures)",
+    "status": "PASS"
+  },
+  {
+    "name": "Provider 429 and exhausted local allowance block sends with animated limit messages",
+    "status": "PASS"
+  },
+  {
+    "name": "Working routes, invalid hash/path, and homepage return are distinct",
+    "status": "PASS"
+  }
+]
