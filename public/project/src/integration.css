@@ -1,0 +1,90 @@
+/* Sugar owns the design. These rules only contain/size the requested components. */
+html, body, #root, #sugar-original-shell { height: 100%; }
+#sugar-original-shell { display: contents; }
+#sugar-snow { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.sugar-title-container { position: relative; display: inline-block; font: inherit; }
+.brand h1 .variable-proximity { font-family: inherit; font-size: inherit; letter-spacing: inherit; }
+.brand h1 .shiny-text { vertical-align: baseline; font: inherit; letter-spacing: inherit; }
+.ai-orb { background: transparent !important; animation: none !important; box-shadow: none !important; overflow: hidden; }
+.ai-orb > .strands-container { width: 100%; height: 100%; }
+#sugar-header-orb { width: 44px; height: 44px; }
+#ai-send { display: none !important; }
+#sugar-ai-controls { position: relative; display: flex; gap: 8px; align-items: center; flex: none; }
+.sugar-stop { padding: 10px 14px; }
+.sugar-voice-status { position: absolute; bottom: calc(100% + 8px); right: 0; width: min(440px, 74vw); padding: 6px 12px; font-size: 11px; border-radius: 14px; background: rgba(12,18,30,.9); }
+.sugar-thought { padding: 8px 0 4px 42px; font-family: var(--text); }
+.sugar-animated-markdown { overflow-wrap: anywhere; }
+.sugar-animated-markdown > div > p:first-child { margin-top: 0; }
+.sugar-animated-markdown .text-type { display: inline; white-space: pre-wrap; vertical-align: baseline; }
+.sugar-animated-markdown .text-type__char { white-space: pre-wrap; }
+.sugar-history { display: grid; gap: 8px; }
+.sugar-archive-filter { font-size: 12px; justify-self: start; margin: 0 4px 6px; }
+.sugar-history-open { border: 0; background: none; padding: 9px 12px; width: 100%; height: 100%; color: inherit; text-align: left; cursor: pointer; min-width: 0; font-family: var(--text); }
+.sugar-history-open b, .sugar-history-open small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sugar-history-open b { font-size: 13px; }
+.sugar-history-open small { font-size: 11px; opacity: .6; margin-top: 3px; }
+.sugar-history-open.on { background: rgba(255,255,255,.07); }
+.sugar-quota { width: min(860px,100%); margin: -4px auto 0; font: 500 11px/1.6 var(--text); color: var(--ice-soft); text-align: left; }
+.sugar-quota summary { cursor: pointer; opacity: .72; width: fit-content; }
+.sugar-quota[data-blocked] summary { color: #f29b91; opacity: 1; }
+.sugar-quota-windows { display: flex; gap: 22px; margin: 6px 0; }
+.sugar-quota-windows > div { display: grid; min-width: 210px; max-width: 50%; }
+.sugar-quota-windows b { font-size: 12px; }
+.sugar-quota meter { width: 100%; height: 6px; accent-color: var(--ice); }
+.sugar-quota p { margin: 6px 0; max-width: 720px; opacity: .6; }
+.sugar-switch-host { display: inline-flex; flex: none; }
+#page-settings input[type=checkbox][hidden] { display: none; }
+#page-settings .row.sw { min-height: 44px; }
+#mp-v[hidden] { display: none; }
+#sugar-volume { width: 200px; flex: none; margin-left: 8px; color: var(--ice-soft); }
+.sugar-featured { display: grid; grid-template-columns: minmax(0,1fr) minmax(320px, .95fr); gap: 16px; margin-bottom: 32px; min-height: 380px; overflow: hidden; }
+.sugar-featured-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; padding: 10px; min-width: 0; }
+.sugar-featured-label { font: 600 12px var(--text); opacity: .65; }
+.sugar-featured-copy h2 { font: 700 clamp(24px,3vw,38px)/1.2 var(--display); letter-spacing: -.035em; margin: 10px 0; color: var(--ice); }
+.sugar-featured-meta { font-size: 13px; opacity: .8; margin: 0 0 10px; }
+.sugar-featured-overview { font-size: 14px; line-height: 1.7; max-width: 580px; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.sugar-featured-copy .btns { margin-top: 14px; }
+.sugar-featured-showcase { display: grid; grid-template-rows: 150px 210px; min-width: 0; }
+.sugar-movie-orbit { min-width: 0; width: 100%; height: 150px; overflow: hidden; position: relative; }
+.sugar-movie-orbit h2 { font: 700 16px var(--display); color: var(--ice); margin: 0; }
+.sugar-movie-orbit [aria-pressed=true] .orbit-item-inner { box-shadow: 0 0 0 2px var(--ice),0 0 16px #d4efff55; }
+.sugar-movie-liquid { height: 210px; overflow: hidden; border-radius: 22px; background: rgba(12,18,30,.4); }
+.sugar-server-notifications { display: grid; gap: 6px; padding: 10px; }
+.sugar-server-bell { display: grid; gap: 4px; min-width: 0; }
+.sugar-server-bell > span { font: 600 11px var(--text); opacity: .65; padding-left: 5px; }
+.sugar-server-bell .bell-toggle { max-width: 100%; }
+.sugar-not-found.active { display: flex; align-items: center; justify-content: center; overflow: auto; padding: 84px 24px 40px; }
+.sugar-404-content { width: min(900px,100%); text-align: center; color: var(--ice); }
+.sugar-404-content .curved-loop-jacket { min-height: 0; height: 190px; }
+.sugar-404-number { display: flex; justify-content: center; margin: -12px 0 18px; }
+.sugar-404-content p { font: 600 16px var(--text); color: var(--ice-soft); }
+.sugar-start-error { position: fixed; inset: 40% 10% auto; z-index: 100000; padding: 24px; border-radius: 24px; background: #0c121e; color: #eaf8ff; }
+@media(min-width:1100px) {
+  body[data-page=ai] #sugar-ai-usage { margin-left: max(330px,calc((100% - 860px)/2)); width: auto; margin-right: 0; }
+  /* The original default-pinned history overlays the centered conversation.
+     Keep the original empty-state/header/composer positions; only give actual
+     replies clearance while the history panel is visible. */
+  #page-ai:has(#ai-hist:not([hidden])) #ai-msgs:has(.ai-m.a) {
+    padding-left: max(4px,calc(378px - (100vw - 860px)/2));
+  }
+}
+@media(max-width:900px) {
+  .sugar-featured { grid-template-columns: 1fr; }
+  .sugar-featured-showcase { grid-template-columns: 1fr 1fr; grid-template-rows: 190px; }
+  .sugar-movie-orbit, .sugar-movie-liquid { height: 190px; }
+  #sugar-volume { width: 145px; }
+}
+@media(max-width:600px) {
+  /* New voice/send controls must clear Sugar's existing fixed corner buttons. */
+  .view.aiv.active { padding-bottom: 86px; }
+  .ai-comp { flex-wrap: wrap; padding: 8px 10px 8px 18px; }
+  .ai-comp textarea { flex-basis: 100%; }
+  #sugar-ai-controls { margin-left: auto; }
+  .sugar-quota-windows { flex-wrap: wrap; gap: 8px; }
+  .sugar-quota-windows > div { max-width: none; width: 100%; }
+  .sugar-featured { padding: 16px; border-radius: 28px; }
+  .sugar-featured-showcase { grid-template-columns: 1fr; grid-template-rows: 140px 200px; }
+  .sugar-movie-orbit { height: 140px; }
+  .sugar-movie-liquid { height: 200px; }
+  #sugar-volume { width: 120px; margin-left: 0; }
+}
